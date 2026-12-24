@@ -1,0 +1,58 @@
+{
+  "case": "workers_1",
+  "workers": 1,
+  "delay_ms": 5,
+  "pause_broker": false,
+  "before": [
+    {
+      "imya": "broker",
+      "pid": 26428,
+      "stan": "працює",
+      "perezapuskiv": 0,
+      "sekund": 0.172,
+      "vidnovlennya_s": null
+    },
+    {
+      "imya": "P1",
+      "pid": 14036,
+      "stan": "працює",
+      "perezapuskiv": 0,
+      "sekund": 0.0,
+      "vidnovlennya_s": null
+    }
+  ],
+  "coordinator_exit": 0,
+  "seconds": 22.432198900000003,
+  "dispatch_seconds": 0.452971400000024,
+  "sha256": "44a33a7d1ae67fbc245d8320ef414fc64d41a37a82054c0fdadfbee67e793381",
+  "done": 800,
+  "missing": 0,
+  "by_worker": {
+    "P1": 80
+  },
+  "duplicates": 0,
+  "after": [
+    {
+      "imya": "broker",
+      "pid": 26428,
+      "stan": "працює",
+      "perezapuskiv": 0,
+      "sekund": 23.11,
+      "vidnovlennya_s": null
+    },
+    {
+      "imya": "P1",
+      "pid": 14036,
+      "stan": "працює",
+      "perezapuskiv": 0,
+      "sekund": 22.938,
+      "vidnovlennya_s": null
+    }
+  ],
+  "ok": true,
+  "launcher_exit": 0,
+  "ports_closed": {
+    "broker": true,
+    "control": true
+  }
+}

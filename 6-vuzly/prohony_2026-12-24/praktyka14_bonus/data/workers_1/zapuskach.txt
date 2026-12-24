@@ -1,0 +1,92 @@
+[запускач 2.031 с] start broker pid=26428
+broker │ [брокер] слухаю 127.0.0.1:53130 · з підтвердженням · мережа +5 мс
+[запускач 2.203 с] start P1 pid=14036
+[запускач 2.203 с] ready  nodes=['broker', 'P1']
+P1 │ [P1] під'єднався до брокера :53130, чекаю завдань…
+P1 │ [P1] взято блок 0..9 запуск 4ffacdccb50e4d1f9c1637ed6beeda03
+P1 │ [P1] взято блок 10..19 запуск 4ffacdccb50e4d1f9c1637ed6beeda03
+P1 │ [P1] взято блок 20..29 запуск 4ffacdccb50e4d1f9c1637ed6beeda03
+P1 │ [P1] взято блок 30..39 запуск 4ffacdccb50e4d1f9c1637ed6beeda03
+P1 │ [P1] взято блок 40..49 запуск 4ffacdccb50e4d1f9c1637ed6beeda03
+P1 │ [P1] взято блок 50..59 запуск 4ffacdccb50e4d1f9c1637ed6beeda03
+P1 │ [P1] взято блок 60..69 запуск 4ffacdccb50e4d1f9c1637ed6beeda03
+P1 │ [P1] взято блок 70..79 запуск 4ffacdccb50e4d1f9c1637ed6beeda03
+P1 │ [P1] взято блок 80..89 запуск 4ffacdccb50e4d1f9c1637ed6beeda03
+P1 │ [P1] взято блок 90..99 запуск 4ffacdccb50e4d1f9c1637ed6beeda03
+P1 │ [P1] взято блок 100..109 запуск 4ffacdccb50e4d1f9c1637ed6beeda03
+P1 │ [P1] взято блок 110..119 запуск 4ffacdccb50e4d1f9c1637ed6beeda03
+P1 │ [P1] взято блок 120..129 запуск 4ffacdccb50e4d1f9c1637ed6beeda03
+P1 │ [P1] взято блок 130..139 запуск 4ffacdccb50e4d1f9c1637ed6beeda03
+P1 │ [P1] взято блок 140..149 запуск 4ffacdccb50e4d1f9c1637ed6beeda03
+P1 │ [P1] взято блок 150..159 запуск 4ffacdccb50e4d1f9c1637ed6beeda03
+P1 │ [P1] взято блок 160..169 запуск 4ffacdccb50e4d1f9c1637ed6beeda03
+P1 │ [P1] взято блок 170..179 запуск 4ffacdccb50e4d1f9c1637ed6beeda03
+P1 │ [P1] взято блок 180..189 запуск 4ffacdccb50e4d1f9c1637ed6beeda03
+P1 │ [P1] взято блок 190..199 запуск 4ffacdccb50e4d1f9c1637ed6beeda03
+P1 │ [P1] завдань 20 · рядків 200
+P1 │ [P1] взято блок 200..209 запуск 4ffacdccb50e4d1f9c1637ed6beeda03
+P1 │ [P1] взято блок 210..219 запуск 4ffacdccb50e4d1f9c1637ed6beeda03
+P1 │ [P1] взято блок 220..229 запуск 4ffacdccb50e4d1f9c1637ed6beeda03
+P1 │ [P1] взято блок 230..239 запуск 4ffacdccb50e4d1f9c1637ed6beeda03
+P1 │ [P1] взято блок 240..249 запуск 4ffacdccb50e4d1f9c1637ed6beeda03
+P1 │ [P1] взято блок 250..259 запуск 4ffacdccb50e4d1f9c1637ed6beeda03
+P1 │ [P1] взято блок 260..269 запуск 4ffacdccb50e4d1f9c1637ed6beeda03
+P1 │ [P1] взято блок 270..279 запуск 4ffacdccb50e4d1f9c1637ed6beeda03
+P1 │ [P1] взято блок 280..289 запуск 4ffacdccb50e4d1f9c1637ed6beeda03
+P1 │ [P1] взято блок 290..299 запуск 4ffacdccb50e4d1f9c1637ed6beeda03
+P1 │ [P1] взято блок 300..309 запуск 4ffacdccb50e4d1f9c1637ed6beeda03
+P1 │ [P1] взято блок 310..319 запуск 4ffacdccb50e4d1f9c1637ed6beeda03
+P1 │ [P1] взято блок 320..329 запуск 4ffacdccb50e4d1f9c1637ed6beeda03
+P1 │ [P1] взято блок 330..339 запуск 4ffacdccb50e4d1f9c1637ed6beeda03
+P1 │ [P1] взято блок 340..349 запуск 4ffacdccb50e4d1f9c1637ed6beeda03
+P1 │ [P1] взято блок 350..359 запуск 4ffacdccb50e4d1f9c1637ed6beeda03
+P1 │ [P1] взято блок 360..369 запуск 4ffacdccb50e4d1f9c1637ed6beeda03
+P1 │ [P1] взято блок 370..379 запуск 4ffacdccb50e4d1f9c1637ed6beeda03
+P1 │ [P1] взято блок 380..389 запуск 4ffacdccb50e4d1f9c1637ed6beeda03
+P1 │ [P1] взято блок 390..399 запуск 4ffacdccb50e4d1f9c1637ed6beeda03
+P1 │ [P1] завдань 40 · рядків 400
+P1 │ [P1] взято блок 400..409 запуск 4ffacdccb50e4d1f9c1637ed6beeda03
+P1 │ [P1] взято блок 410..419 запуск 4ffacdccb50e4d1f9c1637ed6beeda03
+P1 │ [P1] взято блок 420..429 запуск 4ffacdccb50e4d1f9c1637ed6beeda03
+P1 │ [P1] взято блок 430..439 запуск 4ffacdccb50e4d1f9c1637ed6beeda03
+P1 │ [P1] взято блок 440..449 запуск 4ffacdccb50e4d1f9c1637ed6beeda03
+P1 │ [P1] взято блок 450..459 запуск 4ffacdccb50e4d1f9c1637ed6beeda03
+P1 │ [P1] взято блок 460..469 запуск 4ffacdccb50e4d1f9c1637ed6beeda03
+P1 │ [P1] взято блок 470..479 запуск 4ffacdccb50e4d1f9c1637ed6beeda03
+P1 │ [P1] взято блок 480..489 запуск 4ffacdccb50e4d1f9c1637ed6beeda03
+P1 │ [P1] взято блок 490..499 запуск 4ffacdccb50e4d1f9c1637ed6beeda03
+P1 │ [P1] взято блок 500..509 запуск 4ffacdccb50e4d1f9c1637ed6beeda03
+P1 │ [P1] взято блок 510..519 запуск 4ffacdccb50e4d1f9c1637ed6beeda03
+P1 │ [P1] взято блок 520..529 запуск 4ffacdccb50e4d1f9c1637ed6beeda03
+P1 │ [P1] взято блок 530..539 запуск 4ffacdccb50e4d1f9c1637ed6beeda03
+P1 │ [P1] взято блок 540..549 запуск 4ffacdccb50e4d1f9c1637ed6beeda03
+P1 │ [P1] взято блок 550..559 запуск 4ffacdccb50e4d1f9c1637ed6beeda03
+P1 │ [P1] взято блок 560..569 запуск 4ffacdccb50e4d1f9c1637ed6beeda03
+P1 │ [P1] взято блок 570..579 запуск 4ffacdccb50e4d1f9c1637ed6beeda03
+P1 │ [P1] взято блок 580..589 запуск 4ffacdccb50e4d1f9c1637ed6beeda03
+P1 │ [P1] взято блок 590..599 запуск 4ffacdccb50e4d1f9c1637ed6beeda03
+P1 │ [P1] завдань 60 · рядків 600
+P1 │ [P1] взято блок 600..609 запуск 4ffacdccb50e4d1f9c1637ed6beeda03
+P1 │ [P1] взято блок 610..619 запуск 4ffacdccb50e4d1f9c1637ed6beeda03
+P1 │ [P1] взято блок 620..629 запуск 4ffacdccb50e4d1f9c1637ed6beeda03
+P1 │ [P1] взято блок 630..639 запуск 4ffacdccb50e4d1f9c1637ed6beeda03
+P1 │ [P1] взято блок 640..649 запуск 4ffacdccb50e4d1f9c1637ed6beeda03
+P1 │ [P1] взято блок 650..659 запуск 4ffacdccb50e4d1f9c1637ed6beeda03
+P1 │ [P1] взято блок 660..669 запуск 4ffacdccb50e4d1f9c1637ed6beeda03
+P1 │ [P1] взято блок 670..679 запуск 4ffacdccb50e4d1f9c1637ed6beeda03
+P1 │ [P1] взято блок 680..689 запуск 4ffacdccb50e4d1f9c1637ed6beeda03
+P1 │ [P1] взято блок 690..699 запуск 4ffacdccb50e4d1f9c1637ed6beeda03
+P1 │ [P1] взято блок 700..709 запуск 4ffacdccb50e4d1f9c1637ed6beeda03
+P1 │ [P1] взято блок 710..719 запуск 4ffacdccb50e4d1f9c1637ed6beeda03
+P1 │ [P1] взято блок 720..729 запуск 4ffacdccb50e4d1f9c1637ed6beeda03
+P1 │ [P1] взято блок 730..739 запуск 4ffacdccb50e4d1f9c1637ed6beeda03
+P1 │ [P1] взято блок 740..749 запуск 4ffacdccb50e4d1f9c1637ed6beeda03
+P1 │ [P1] взято блок 750..759 запуск 4ffacdccb50e4d1f9c1637ed6beeda03
+P1 │ [P1] взято блок 760..769 запуск 4ffacdccb50e4d1f9c1637ed6beeda03
+P1 │ [P1] взято блок 770..779 запуск 4ffacdccb50e4d1f9c1637ed6beeda03
+P1 │ [P1] взято блок 780..789 запуск 4ffacdccb50e4d1f9c1637ed6beeda03
+P1 │ [P1] взято блок 790..799 запуск 4ffacdccb50e4d1f9c1637ed6beeda03
+P1 │ [P1] завдань 80 · рядків 800
+P1 │ [P1] брокер недоступний: ConnectionResetError: [WinError 10054] Удаленный хост принудительно разорвал существующее подключение
+P1 │ [P1] зупинено · завдань 80 · рядків 800
+[запускач 25.500 с] down  

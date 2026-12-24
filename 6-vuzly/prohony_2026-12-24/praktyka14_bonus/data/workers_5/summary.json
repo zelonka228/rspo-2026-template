@@ -1,0 +1,126 @@
+{
+  "case": "workers_5",
+  "workers": 5,
+  "delay_ms": 5,
+  "pause_broker": false,
+  "before": [
+    {
+      "imya": "broker",
+      "pid": 3796,
+      "stan": "працює",
+      "perezapuskiv": 0,
+      "sekund": 0.203,
+      "vidnovlennya_s": null
+    },
+    {
+      "imya": "P1",
+      "pid": 26004,
+      "stan": "працює",
+      "perezapuskiv": 0,
+      "sekund": 0.031,
+      "vidnovlennya_s": null
+    },
+    {
+      "imya": "P2",
+      "pid": 14488,
+      "stan": "працює",
+      "perezapuskiv": 0,
+      "sekund": 0.015,
+      "vidnovlennya_s": null
+    },
+    {
+      "imya": "P3",
+      "pid": 2604,
+      "stan": "працює",
+      "perezapuskiv": 0,
+      "sekund": 0.015,
+      "vidnovlennya_s": null
+    },
+    {
+      "imya": "P4",
+      "pid": 13804,
+      "stan": "працює",
+      "perezapuskiv": 0,
+      "sekund": 0.0,
+      "vidnovlennya_s": null
+    },
+    {
+      "imya": "P5",
+      "pid": 4844,
+      "stan": "працює",
+      "perezapuskiv": 0,
+      "sekund": 0.0,
+      "vidnovlennya_s": null
+    }
+  ],
+  "coordinator_exit": 0,
+  "seconds": 5.300974499999938,
+  "dispatch_seconds": 0.4677882000005411,
+  "sha256": "44a33a7d1ae67fbc245d8320ef414fc64d41a37a82054c0fdadfbee67e793381",
+  "done": 800,
+  "missing": 0,
+  "by_worker": {
+    "P1": 16,
+    "P2": 16,
+    "P4": 16,
+    "P3": 16,
+    "P5": 16
+  },
+  "duplicates": 0,
+  "after": [
+    {
+      "imya": "broker",
+      "pid": 3796,
+      "stan": "працює",
+      "perezapuskiv": 0,
+      "sekund": 5.985,
+      "vidnovlennya_s": null
+    },
+    {
+      "imya": "P1",
+      "pid": 26004,
+      "stan": "працює",
+      "perezapuskiv": 0,
+      "sekund": 5.813,
+      "vidnovlennya_s": null
+    },
+    {
+      "imya": "P2",
+      "pid": 14488,
+      "stan": "працює",
+      "perezapuskiv": 0,
+      "sekund": 5.797,
+      "vidnovlennya_s": null
+    },
+    {
+      "imya": "P3",
+      "pid": 2604,
+      "stan": "працює",
+      "perezapuskiv": 0,
+      "sekund": 5.797,
+      "vidnovlennya_s": null
+    },
+    {
+      "imya": "P4",
+      "pid": 13804,
+      "stan": "працює",
+      "perezapuskiv": 0,
+      "sekund": 5.782,
+      "vidnovlennya_s": null
+    },
+    {
+      "imya": "P5",
+      "pid": 4844,
+      "stan": "працює",
+      "perezapuskiv": 0,
+      "sekund": 5.782,
+      "vidnovlennya_s": null
+    }
+  ],
+  "ok": true,
+  "launcher_exit": 0,
+  "ports_closed": {
+    "broker": true,
+    "control": true
+  }
+}
