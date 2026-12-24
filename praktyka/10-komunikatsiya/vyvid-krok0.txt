@@ -1,0 +1,9 @@
+--- прогін 1
+еталон: 1200×800, max_iter=300, процесор: AMD64 Family 23 Model 8 Stepping 2, AuthenticAMD, ядер 16
+послідовно: 19.61 с · контрольна сума 44a33a7d1ae67fbc → etalon.json
+--- прогін 2
+еталон: 1200×800, max_iter=300, процесор: AMD64 Family 23 Model 8 Stepping 2, AuthenticAMD, ядер 16
+послідовно: 24.04 с · контрольна сума 44a33a7d1ae67fbc → etalon.json
+--- прогін 3
+еталон: 1200×800, max_iter=300, процесор: AMD64 Family 23 Model 8 Stepping 2, AuthenticAMD, ядер 16
+послідовно: 23.33 с · контрольна сума 44a33a7d1ae67fbc → etalon.json

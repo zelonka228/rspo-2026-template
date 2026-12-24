@@ -17,6 +17,7 @@ import json
 import os
 import socket
 import struct
+import time
 
 HOST = os.environ.get("BROKER_HOST", "127.0.0.1")   # у контейнерах — ім'я служби брокера
 
@@ -28,16 +29,24 @@ def nadislaty(sock, obj):
     sock.sendall(struct.pack(">I", len(dani)) + dani)
 
 
-def otrymaty(sock):
-    """⚠️ НАІВНА ВЕРСІЯ — виправити на кроці 1.
+def otrymaty_rivno(sock, n):
+    """Прочитати з сокета рівно n байтів. recv повертає стільки, скільки вже прийшло,
+    а не скільки просили, тому читаємо в циклі, доки не набереться n."""
+    chastyny = []
+    zalyshylos = n
+    while zalyshylos:
+        shmat = sock.recv(zalyshylos)
+        if not shmat:
+            raise ConnectionError("з'єднання закрито посеред повідомлення")
+        chastyny.append(shmat)
+        zalyshylos -= len(shmat)
+    return b"".join(chastyny)
 
-    Має повернути рівно ОДНЕ повідомлення (dict), яке надіслала `nadislaty`.
-    Якщо з'єднання закрилось посеред повідомлення — підняти ConnectionError.
-    """
-    dani = sock.recv(65536)
-    if not dani:
-        raise ConnectionError("з'єднання закрито")
-    return json.loads(dani[4:].decode())
+
+def otrymaty(sock):
+    """Одне повідомлення: спершу 4 байти довжини, потім рівно стільки байтів JSON."""
+    dlyna = struct.unpack(">I", otrymaty_rivno(sock, 4))[0]
+    return json.loads(otrymaty_rivno(sock, dlyna).decode())
 
 
 # --------------------------------------------------------- зручні обгортки
@@ -46,6 +55,15 @@ def pidkliuchytys(port, taimaut=None):
     sock = socket.create_connection((HOST, port), timeout=taimaut)
     sock.setsockopt(socket.IPPROTO_TCP, socket.TCP_NODELAY, 1)
     return sock
+
+
+def pidkliuchytys_chekaty(port, krok=0.2):
+    """Під'єднатись до брокера; якщо його ще нема (перезапускається), пробувати знову."""
+    while True:
+        try:
+            return pidkliuchytys(port)
+        except OSError:
+            time.sleep(krok)
 
 
 def zapyt(sock, obj):

@@ -1,0 +1,57 @@
+--- koordynator.py --shmatok 10
+[координатор] запуск 9ceb2265 · завдань 80 по 10 рядк. · розіслано за 0.02 с
+
+час через брокер: 12.22 с  (з них розсилка завдань 0.02 с)
+послідовно (еталон): 23.33 с · прискорення ×1.91
+обслужили: P1: 41 · P2: 39
+дій через брокер: 340 · дублікатів: 0
+✔ результат збігається з послідовним
+
+рядок для чату: · 2 прац. · шматок 10 · 12.22 с · ×1.91 · ✔
+
+--- koordynator.py --shmatok 50
+[координатор] запуск 766503cf · завдань 16 по 50 рядк. · розіслано за 0.01 с
+Traceback (most recent call last):
+  File "koordynator.py", line 160, in <module>
+    main()
+  File "koordynator.py", line 156, in main
+    cherez_broker(args)
+  File "koordynator.py", line 114, in cherez_broker
+    zibraty(sock, args, zapusk, ryadky, stat)
+  File "koordynator.py", line 61, in zibraty
+    v = zapyt(sock, {"dia": "vzyaty", "cherga": "rezultaty", "chekaty": 1})
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "ramka.py", line 54, in zapyt
+    return otrymaty(sock)
+           ^^^^^^^^^^^^^^
+  File "ramka.py", line 40, in otrymaty
+    return json.loads(dani[4:].decode())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "Python312\Lib\json\__init__.py", line 346, in loads
+    return _default_decoder.decode(s)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "Python312\Lib\json\decoder.py", line 338, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "Python312\Lib\json\decoder.py", line 356, in raw_decode
+    raise JSONDecodeError("Expecting value", s, err.value) from None
+json.decoder.JSONDecodeError: Expecting value: line 1 column 65533 (char 65532)
+
+--- perevirka_ramky.py
+перевіряю ramka.py
+
+  ✔ мале повідомлення
+  ❌ велике повідомлення ~240 КБ
+      JSONDecodeError: Expecting value: line 1 column 65533 (char 65532)
+      підказка: recv повертає стільки, скільки прийшло, а не скільки треба: читайте в циклі, доки не наберете довжину
+  ❌ два повідомлення одним шматком
+      JSONDecodeError: Extra data: line 1 column 27 (char 26)
+      підказка: TCP — потік байтів: прочитали зайве — воно належить наступному повідомленню; читайте рівно довжину
+  ❌ повідомлення приходить по 7 байтів
+      JSONDecodeError: Unterminated string starting at: line 1 column 2 (char 1)
+      підказка: навіть 4 байти довжини можуть прийти частинами
+  ❌ з'єднання обірвалось посеред повідомлення
+      JSONDecodeError: Unterminated string starting at: line 1 column 2 (char 1)
+      підказка: recv повернув b'' — це кінець з'єднання; підніміть ConnectionError, а не повертайте сміття
+
+пройдено 1 з 5

@@ -20,7 +20,7 @@ import time
 import uuid
 
 import mandelbrot
-from ramka import pidkliuchytys, zapyt
+from ramka import nadislaty, otrymaty, pidkliuchytys, pidkliuchytys_chekaty, zapyt
 
 ETALON = os.path.join(os.path.dirname(os.path.abspath(__file__)), "etalon.json")
 
@@ -52,37 +52,73 @@ def rozislaty(sock, zapusk, H, k):
     return zavdan
 
 
+def rozislaty_paketom(sock, zapusk, H, k):
+    """⭐3: спершу надіслати ВСІ завдання, потім прочитати всі відповіді «ok»."""
+    zavdan = 0
+    for y0 in range(0, H, k):
+        nadislaty(sock, {"dia": "poklasty", "cherga": "zavdannya",
+                         "dani": {"zapusk": zapusk, "y0": y0, "y1": min(y0 + k, H)}})
+        zavdan += 1
+    for _ in range(zavdan):
+        otrymaty(sock)
+    return zavdan
+
+
+def vidnovyty(sock, args, zapusk, ryadky, stat):
+    """⭐4: брокер зник. Чекаємо, поки він підніметься, і розсилаємо заново лише ті завдання,
+    чиїх рядків у нас іще нема. Що вже зібрано, лежить у `ryadky` — це наша правда."""
+    sock.close()
+    t0 = time.monotonic()
+    sock = pidkliuchytys_chekaty(args.port)
+    stat["chekaly_brokera"] += time.monotonic() - t0
+    stat["vidnovlen"] += 1
+    H, k = len(ryadky), args.shmatok
+    for y0 in range(0, H, k):
+        if ryadky[y0] is None:
+            zapyt(sock, {"dia": "poklasty", "cherga": "zavdannya",
+                         "dani": {"zapusk": zapusk, "y0": y0, "y1": min(y0 + k, H)}})
+            stat["perezaslano"] += 1
+    return sock
+
+
 def zibraty(sock, args, zapusk, ryadky, stat):
     """Забирати результати, доки не зберемо всі рядки або не вийде таймаут."""
     H = len(ryadky)
     opublikovano_krokiv = 0                    # прогрес — кожні 5 %, тобто 20 повідомлень
     ostannii = time.monotonic()
     while stat["gotovo"] < H:
-        v = zapyt(sock, {"dia": "vzyaty", "cherga": "rezultaty", "chekaty": 1})
-        if not v.get("ok"):
-            if time.monotonic() - ostannii > args.taimaut:
-                print(f"[координатор] {args.taimaut:g} с жодного результату — припиняю чекати")
-                break
-            continue
-        if v.get("treba_pidtverdyty"):
-            zapyt(sock, {"dia": "pidtverdyty", "id": v["id"]})
-        r = v["dani"]
-        if r.get("zapusk") != zapusk:
-            stat["chuzhykh"] += 1
-            continue
-        ostannii = time.monotonic()
-        if ryadky[r["y0"]] is not None:
-            stat["dublikativ"] += 1
-            continue
-        for i, rd in enumerate(r["ryadky"]):
-            ryadky[r["y0"] + i] = rd
-        stat["gotovo"] += len(r["ryadky"])
-        stat["hto"][r["pratsivnyk"]] = stat["hto"].get(r["pratsivnyk"], 0) + 1
-        if not args.bez_postupu and stat["gotovo"] * 20 // H > opublikovano_krokiv:
-            zapyt(sock, {"dia": "opublikuvaty", "tema": "postup",
-                         "dani": {"zapusk": zapusk, "gotovo": stat["gotovo"], "vsogo": H,
-                                  "vid": r["pratsivnyk"]}})
-            opublikovano_krokiv = stat["gotovo"] * 20 // H
+        try:
+            v = zapyt(sock, {"dia": "vzyaty", "cherga": "rezultaty", "chekaty": 1})
+            if not v.get("ok"):
+                if time.monotonic() - ostannii > args.taimaut:
+                    print(f"[координатор] {args.taimaut:g} с жодного результату — припиняю чекати")
+                    break
+                continue
+            if v.get("treba_pidtverdyty"):
+                zapyt(sock, {"dia": "pidtverdyty", "id": v["id"]})
+            r = v["dani"]
+            if r.get("zapusk") != zapusk:
+                stat["chuzhykh"] += 1
+                continue
+            ostannii = time.monotonic()
+            if ryadky[r["y0"]] is not None:
+                stat["dublikativ"] += 1
+                continue
+            for i, rd in enumerate(r["ryadky"]):
+                ryadky[r["y0"] + i] = rd
+            stat["gotovo"] += len(r["ryadky"])
+            stat["hto"][r["pratsivnyk"]] = stat["hto"].get(r["pratsivnyk"], 0) + 1
+            if not args.bez_postupu and stat["gotovo"] * 20 // H > opublikovano_krokiv:
+                zapyt(sock, {"dia": "opublikuvaty", "tema": "postup",
+                             "dani": {"zapusk": zapusk, "gotovo": stat["gotovo"], "vsogo": H,
+                                      "vid": r["pratsivnyk"]}})
+                opublikovano_krokiv = stat["gotovo"] * 20 // H
+        except (ConnectionError, OSError):
+            if not args.vidnovlennya:
+                raise
+            sock = vidnovyty(sock, args, zapusk, ryadky, stat)
+            ostannii = time.monotonic()
+    return sock
 
 
 def cherez_broker(args):
@@ -102,18 +138,21 @@ def cherez_broker(args):
     st0 = zapyt(sock, {"dia": "stan"})["lichylnyky"]
 
     t0 = time.perf_counter()
-    zavdan = rozislaty(sock, zapusk, H, k)
+    zavdan = (rozislaty_paketom if args.paketom else rozislaty)(sock, zapusk, H, k)
     t_rozsylka = time.perf_counter() - t0
     print(f"[координатор] запуск {zapusk} · завдань {zavdan} по {k} рядк. · "
           f"розіслано за {t_rozsylka:.2f} с")
 
     ryadky = [None] * H
-    stat = {"gotovo": 0, "dublikativ": 0, "chuzhykh": 0, "hto": {}}
+    stat = {"gotovo": 0, "dublikativ": 0, "chuzhykh": 0, "hto": {},
+            "vidnovlen": 0, "chekaly_brokera": 0.0, "perezaslano": 0}
     povidomlen = None
     try:
-        zibraty(sock, args, zapusk, ryadky, stat)
+        sock = zibraty(sock, args, zapusk, ryadky, stat)
         st1 = zapyt(sock, {"dia": "stan"})["lichylnyky"]
         povidomlen = sum(st1.values()) - sum(st0.values())
+        if stat["vidnovlen"]:
+            povidomlen = None                  # лічильники нового брокера почались з нуля
     except (ConnectionError, OSError) as e:
         print(f"[координатор] брокер недоступний ({type(e).__name__}) — далі нічого не прийде")
     chas = time.perf_counter() - t0
@@ -128,6 +167,9 @@ def cherez_broker(args):
     print(f"дій через брокер: {povidomlen if povidomlen is not None else '?'} · "
           f"дублікатів: {stat['dublikativ']}"
           + (f" · чужих (з минулого запуску): {stat['chuzhykh']}" if stat["chuzhykh"] else ""))
+    if stat["vidnovlen"]:
+        print(f"брокер зникав разів: {stat['vidnovlen']} · чекали на нього {stat['chekaly_brokera']:.2f} с · "
+              f"розіслано заново завдань: {stat['perezaslano']}")
     if brakuie:
         print(f"❌ бракує рядків: {len(brakuie)} (перші: {brakuie[:8]})")
     elif etalon and kontrolna_suma(ryadky) == etalon["suma"]:
@@ -149,6 +191,10 @@ def main():
     p.add_argument("--taimaut", type=float, default=10,
                    help="скільки секунд чекати без жодного нового результату")
     p.add_argument("--bez-postupu", action="store_true", help="не публікувати прогрес")
+    p.add_argument("--paketom", action="store_true",
+                   help="⭐3: розіслати всі завдання одним пакетом, а відповіді прочитати потім")
+    p.add_argument("--vidnovlennya", action="store_true",
+                   help="⭐4: якщо брокер зник, дочекатись його й розіслати заново лише те, чого бракує")
     args = p.parse_args()
     if args.poslidovno:
         poslidovno()
