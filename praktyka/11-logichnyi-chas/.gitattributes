@@ -1,0 +1,2 @@
+# Preserve bytes of source and measured logs for SHA-256 verification.
+* -text

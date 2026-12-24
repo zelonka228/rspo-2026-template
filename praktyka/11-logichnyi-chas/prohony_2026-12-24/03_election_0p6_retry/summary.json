@@ -1,0 +1,95 @@
+{
+  "case": "03_election_0p6_retry",
+  "timeout_s": 0.6,
+  "old_C_pid": 8788,
+  "new_C_pid": 2776,
+  "killed_mono_ns": 4846562000000,
+  "B_elected": {
+    "mono_ns": 4847468000000,
+    "t_s": 2.578,
+    "node": "B",
+    "coordinator": "B",
+    "text": "★ я — координатор (без координатора було 1.17 с)"
+  },
+  "A_agreed": {
+    "mono_ns": 4847468000000,
+    "t_s": 2.578,
+    "node": "A",
+    "coordinator": "B",
+    "text": "координатор тепер B (без координатора було 1.17 с)"
+  },
+  "B_notice": {
+    "mono_ns": 4846906000000,
+    "t_s": 2.016,
+    "node": "B",
+    "coordinator": null,
+    "text": "координатор C мовчить 0.61 с"
+  },
+  "C_regained": {
+    "mono_ns": 4848531000000,
+    "t_s": 0.656,
+    "node": "C",
+    "coordinator": "C",
+    "text": "★ я — координатор (замість B; без координатора було 0.02 с)"
+  },
+  "B_yield": {
+    "mono_ns": 4848531000000,
+    "t_s": 3.641,
+    "node": "B",
+    "coordinator": "C",
+    "text": "координатор тепер C (замість B)"
+  },
+  "A_yield": {
+    "mono_ns": 4848531000000,
+    "t_s": 3.641,
+    "node": "A",
+    "coordinator": "C",
+    "text": "координатор тепер C (замість B)"
+  },
+  "downtime_from_last_pulse_s": 1.17,
+  "kill_to_B_s": 0.906,
+  "return_to_C_s": 0.813,
+  "launches": [
+    {
+      "node": "A",
+      "pid": 4712,
+      "start_mono_ns": 4844734000000,
+      "args": [
+        "--tilky-vybory",
+        "--taimaut",
+        "0.6"
+      ]
+    },
+    {
+      "node": "B",
+      "pid": 3288,
+      "start_mono_ns": 4844734000000,
+      "args": [
+        "--tilky-vybory",
+        "--taimaut",
+        "0.6"
+      ]
+    },
+    {
+      "node": "C",
+      "pid": 8788,
+      "start_mono_ns": 4844734000000,
+      "args": [
+        "--tilky-vybory",
+        "--taimaut",
+        "0.6"
+      ]
+    },
+    {
+      "node": "C",
+      "pid": 2776,
+      "start_mono_ns": 4847718000000,
+      "args": [
+        "--tilky-vybory",
+        "--taimaut",
+        "0.6"
+      ]
+    }
+  ],
+  "clean": true
+}

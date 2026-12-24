@@ -1,0 +1,35 @@
+{
+  "case": "05_freeze_C",
+  "frozen": {
+    "mono_ns": 4887875000000,
+    "t_s": 6.0,
+    "node": "C",
+    "coordinator": "C",
+    "text": "❄ завмираю на 3 с (як збирач сміття чи перевантажений диск) — але й далі вважаю себе координатором"
+  },
+  "B_elected": {
+    "mono_ns": 4889875000000,
+    "t_s": 8.016,
+    "node": "B",
+    "coordinator": "B",
+    "text": "★ я — координатор (замість C; без координатора було 2.05 с)"
+  },
+  "C_awake": {
+    "mono_ns": 4890906000000,
+    "t_s": 9.031,
+    "node": "C",
+    "coordinator": "C",
+    "text": "прокинувся — і досі вважаю себе координатором"
+  },
+  "B_yield": {
+    "mono_ns": 4890875000000,
+    "t_s": 9.016,
+    "node": "B",
+    "coordinator": "C",
+    "text": "координатор тепер C (замість B)"
+  },
+  "overlap_s": 1.0,
+  "both_coordinator_beliefs": true,
+  "launches": [],
+  "clean": true
+}

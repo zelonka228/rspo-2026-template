@@ -1,0 +1,42 @@
+{
+  "case": "01_raw",
+  "events": 25,
+  "messages": 14,
+  "physical_violations": 7,
+  "example": {
+    "sent": {
+      "id": "A2",
+      "vuzol": "A",
+      "vyd": "nadislano",
+      "tekst": "Питання: хто бере рядки 0–399?",
+      "fiz": 1798143658.5968,
+      "mono_ns": 4767812000000,
+      "L": 0,
+      "V": {
+        "A": 0,
+        "B": 0,
+        "C": 0
+      }
+    },
+    "received": {
+      "id": "B2",
+      "vuzol": "B",
+      "vyd": "otrymano",
+      "tekst": "від A: Питання: хто бере рядки 0–399?",
+      "fiz": 1798143658.2968,
+      "mono_ns": 4767812000000,
+      "L": 0,
+      "V": {
+        "A": 0,
+        "B": 0,
+        "C": 0
+      },
+      "prychyna": "A2"
+    },
+    "apparent_ms": -300.0001907348633,
+    "elapsed_ms": 0.0,
+    "corrected_ms": -0.00019073486329235223
+  },
+  "launches": [],
+  "clean": true
+}

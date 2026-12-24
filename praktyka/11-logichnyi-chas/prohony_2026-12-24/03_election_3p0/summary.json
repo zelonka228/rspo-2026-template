@@ -1,0 +1,89 @@
+{
+  "case": "03_election_3p0",
+  "timeout_s": 3.0,
+  "old_C_pid": 4564,
+  "new_C_pid": 23936,
+  "killed_mono_ns": 4855140000000,
+  "B_elected": {
+    "mono_ns": 4858453000000,
+    "t_s": 4.985,
+    "node": "B",
+    "coordinator": "B",
+    "text": "★ я — координатор (замість C; без координатора було 3.56 с)"
+  },
+  "A_agreed": {
+    "mono_ns": 4858453000000,
+    "t_s": 5.0,
+    "node": "A",
+    "coordinator": "B",
+    "text": "координатор тепер B (без координатора було 3.56 с)"
+  },
+  "B_notice": null,
+  "C_regained": {
+    "mono_ns": 4859515000000,
+    "t_s": 0.656,
+    "node": "C",
+    "coordinator": "C",
+    "text": "★ я — координатор (замість B; без координатора було 0.00 с)"
+  },
+  "B_yield": {
+    "mono_ns": 4859515000000,
+    "t_s": 6.047,
+    "node": "B",
+    "coordinator": "C",
+    "text": "координатор тепер C (замість B)"
+  },
+  "A_yield": {
+    "mono_ns": 4859515000000,
+    "t_s": 6.062,
+    "node": "A",
+    "coordinator": "C",
+    "text": "координатор тепер C (замість B)"
+  },
+  "downtime_from_last_pulse_s": 3.56,
+  "kill_to_B_s": 3.313,
+  "return_to_C_s": 0.797,
+  "launches": [
+    {
+      "node": "A",
+      "pid": 12724,
+      "start_mono_ns": 4853312000000,
+      "args": [
+        "--tilky-vybory",
+        "--taimaut",
+        "3.0"
+      ]
+    },
+    {
+      "node": "B",
+      "pid": 22292,
+      "start_mono_ns": 4853312000000,
+      "args": [
+        "--tilky-vybory",
+        "--taimaut",
+        "3.0"
+      ]
+    },
+    {
+      "node": "C",
+      "pid": 4564,
+      "start_mono_ns": 4853312000000,
+      "args": [
+        "--tilky-vybory",
+        "--taimaut",
+        "3.0"
+      ]
+    },
+    {
+      "node": "C",
+      "pid": 23936,
+      "start_mono_ns": 4858718000000,
+      "args": [
+        "--tilky-vybory",
+        "--taimaut",
+        "3.0"
+      ]
+    }
+  ],
+  "clean": true
+}

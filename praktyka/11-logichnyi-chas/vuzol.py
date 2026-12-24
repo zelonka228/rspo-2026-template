@@ -38,6 +38,23 @@ HOST = "127.0.0.1"
 VUZLY = {"A": (1, 50041, 0.0), "B": (2, 50042, -0.3), "C": (3, 50043, 0.2)}   # номер, порт, зсув годинника
 
 
+class NulovyiLamport:
+    """Початкова, наївна версія годинника для контрольного прогону."""
+    def vlasna_podiya(self):
+        return 0
+    pered_nadsylanniam = vlasna_podiya
+    def pislia_otrymannia(self, Lm):
+        return 0
+
+
+class NulovyiVektor:
+    def vlasna_podiya(self):
+        return {i:0 for i in VUZLY}
+    pered_nadsylanniam = vlasna_podiya
+    def pislia_otrymannia(self, Vm):
+        return self.vlasna_podiya()
+
+
 class Vuzol:
     def __init__(self, args):
         self.imya = args.imya
@@ -49,8 +66,8 @@ class Vuzol:
         self.sock.bind((HOST, self.port))
         self.sock.settimeout(0.2)
         self.zamok = threading.RLock()
-        self.L = Lamport()
-        self.V = Vektornyi(sorted(VUZLY), self.imya)
+        self.L = NulovyiLamport() if args.bez_logichnoho else Lamport()
+        self.V = NulovyiVektor() if args.bez_logichnoho else Vektornyi(sorted(VUZLY), self.imya)
         self.lich = 0
         self.zhurnal = None if args.tilky_vybory else open(f"zhurnal-{self.imya}.jsonl", "w", encoding="utf-8")
         self.znayu = set()                          # кого вже чув (рукостискання)
@@ -64,6 +81,7 @@ class Vuzol:
         self.ok_do = 0.0
         self.ok_bulo = False
         self.zmin_koordynatora = 0
+        self.telemetry = open(f"podiyi-{self.imya}.jsonl","a",encoding="utf8") if args.telemetry else None
 
     # ------------------------------------------------------------ службове
     def fiz(self):
@@ -72,7 +90,12 @@ class Vuzol:
 
     def druk(self, tekst):
         t = time.monotonic() - self.pochatok
-        print(f"[{self.imya} {t:6.2f} с] {tekst}", flush=True)
+        with self.zamok:
+            if self.telemetry:
+                self.telemetry.write(json.dumps(dict(mono_ns=time.monotonic_ns(), t_s=round(t,6),
+                    node=self.imya, coordinator=self.koordynator, text=tekst),ensure_ascii=False)+"\n")
+                self.telemetry.flush()
+            print(f"[{self.imya} {t:6.2f} с] {tekst}", flush=True)
 
     def slaty(self, kudy, povidomlennia):
         dani = json.dumps(povidomlennia, ensure_ascii=False).encode()
@@ -86,7 +109,7 @@ class Vuzol:
         self.lich += 1
         pid = f"{self.imya}{self.lich}"
         zapys = {"id": pid, "vuzol": self.imya, "vyd": vyd, "tekst": tekst,
-                 "fiz": round(self.fiz(), 4), "L": L, "V": V, **dodatkovo}
+                 "fiz": round(self.fiz(), 4), "mono_ns": time.monotonic_ns(), "L": L, "V": V, **dodatkovo}
         if self.zhurnal:
             self.zhurnal.write(json.dumps(zapys, ensure_ascii=False) + "\n")
             self.zhurnal.flush()
@@ -170,7 +193,7 @@ class Vuzol:
         if bulo != self.imya:
             self.zmin_koordynatora += 1
             self.druk(f"★ я — координатор (без координатора було {prostii:.2f} с)" if bulo is None
-                      else f"★ я — координатор (замість {bulo})")
+                      else f"★ я — координатор (замість {bulo}; без координатора було {prostii:.2f} с)")
         self.slaty_vsim({"t": "koordynator", "vid": self.imya, "nomer": self.nomer})
 
     def pryiniaty_koordynatora(self, imya):
@@ -295,7 +318,17 @@ def main():
     p.add_argument("--tilky-vybory", action="store_true", help="не розігрувати розмову, журнал не писати")
     p.add_argument("--zavmerty", type=float, default=0, help="⭐3: на цій секунді завмерти на 3 с")
     p.add_argument("--drizhannia", type=float, default=0, help="⭐2: випадкове запізнення пульсу, с")
+    p.add_argument("--bez-logichnoho",action="store_true",help="контроль до виправлення: L=0, V=0")
+    p.add_argument("--telemetry",action="store_true",help="окремі журнали подій виборів із monotonic_ns")
+    p.add_argument("--port-baza",type=int,default=50041,help="порт A; B і C — наступні порти")
+    p.add_argument("--nasinnia",type=int,default=None,help="зерно для дріжання")
     args = p.parse_args()
+    if not (1024<=args.port_baza<=65533):
+        p.error("некоректний базовий порт")
+    for name,(number,_,shift) in list(VUZLY.items()):
+        VUZLY[name]=(number,args.port_baza+number-1,shift)
+    if args.nasinnia is not None:
+        random.seed(args.nasinnia)
 
     v = Vuzol(args)
     threading.Thread(target=v.tsykl_pryiomu, daemon=True).start()

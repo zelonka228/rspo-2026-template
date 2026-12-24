@@ -1,0 +1,49 @@
+{
+  "case": "04_jitter_1p5",
+  "timeout_s": 1.5,
+  "jitter_max_s": 0.4,
+  "seed": 11,
+  "window_start_ns": 4871687000000,
+  "window_end_ns": 4881687000000,
+  "false_elections_A": 0,
+  "events": [],
+  "C_pid": 9372,
+  "C_alive": true,
+  "launches": [
+    {
+      "node": "A",
+      "pid": 18296,
+      "start_mono_ns": 4870656000000,
+      "args": [
+        "--tilky-vybory",
+        "--taimaut",
+        "1.5"
+      ]
+    },
+    {
+      "node": "B",
+      "pid": 4568,
+      "start_mono_ns": 4870656000000,
+      "args": [
+        "--tilky-vybory",
+        "--taimaut",
+        "1.5"
+      ]
+    },
+    {
+      "node": "C",
+      "pid": 9372,
+      "start_mono_ns": 4870671000000,
+      "args": [
+        "--tilky-vybory",
+        "--taimaut",
+        "1.5",
+        "--drizhannia",
+        "0.4",
+        "--nasinnia",
+        "11"
+      ]
+    }
+  ],
+  "clean": true
+}

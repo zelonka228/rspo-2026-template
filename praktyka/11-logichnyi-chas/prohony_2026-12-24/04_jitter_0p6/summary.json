@@ -1,0 +1,113 @@
+{
+  "case": "04_jitter_0p6",
+  "timeout_s": 0.6,
+  "jitter_max_s": 0.4,
+  "seed": 11,
+  "window_start_ns": 4860640000000,
+  "window_end_ns": 4870640000000,
+  "false_elections_A": 9,
+  "events": [
+    {
+      "mono_ns": 4861468000000,
+      "t_s": 1.765,
+      "node": "A",
+      "coordinator": null,
+      "text": "координатор C мовчить 0.61 с"
+    },
+    {
+      "mono_ns": 4862218000000,
+      "t_s": 2.515,
+      "node": "A",
+      "coordinator": null,
+      "text": "координатор C мовчить 0.64 с"
+    },
+    {
+      "mono_ns": 4863078000000,
+      "t_s": 3.375,
+      "node": "A",
+      "coordinator": null,
+      "text": "координатор C мовчить 0.62 с"
+    },
+    {
+      "mono_ns": 4863828000000,
+      "t_s": 4.125,
+      "node": "A",
+      "coordinator": null,
+      "text": "координатор C мовчить 0.64 с"
+    },
+    {
+      "mono_ns": 4864484000000,
+      "t_s": 4.781,
+      "node": "A",
+      "coordinator": null,
+      "text": "координатор C мовчить 0.62 с"
+    },
+    {
+      "mono_ns": 4865796000000,
+      "t_s": 6.093,
+      "node": "A",
+      "coordinator": null,
+      "text": "координатор C мовчить 0.62 с"
+    },
+    {
+      "mono_ns": 4866500000000,
+      "t_s": 6.797,
+      "node": "A",
+      "coordinator": null,
+      "text": "координатор C мовчить 0.62 с"
+    },
+    {
+      "mono_ns": 4867265000000,
+      "t_s": 7.562,
+      "node": "A",
+      "coordinator": null,
+      "text": "координатор C мовчить 0.62 с"
+    },
+    {
+      "mono_ns": 4869781000000,
+      "t_s": 10.078,
+      "node": "A",
+      "coordinator": null,
+      "text": "координатор C мовчить 0.61 с"
+    }
+  ],
+  "C_pid": 6684,
+  "C_alive": true,
+  "launches": [
+    {
+      "node": "A",
+      "pid": 13424,
+      "start_mono_ns": 4859546000000,
+      "args": [
+        "--tilky-vybory",
+        "--taimaut",
+        "0.6"
+      ]
+    },
+    {
+      "node": "B",
+      "pid": 26508,
+      "start_mono_ns": 4859562000000,
+      "args": [
+        "--tilky-vybory",
+        "--taimaut",
+        "0.6"
+      ]
+    },
+    {
+      "node": "C",
+      "pid": 6684,
+      "start_mono_ns": 4859562000000,
+      "args": [
+        "--tilky-vybory",
+        "--taimaut",
+        "0.6",
+        "--drizhannia",
+        "0.4",
+        "--nasinnia",
+        "11"
+      ]
+    }
+  ],
+  "clean": true
+}

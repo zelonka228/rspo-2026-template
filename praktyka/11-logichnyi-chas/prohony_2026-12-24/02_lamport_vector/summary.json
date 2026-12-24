@@ -1,0 +1,102 @@
+{
+  "case": "02_lamport_vector",
+  "events": 25,
+  "messages": 14,
+  "physical_violations": 7,
+  "example": {
+    "sent": {
+      "id": "A2",
+      "vuzol": "A",
+      "vyd": "nadislano",
+      "tekst": "Питання: хто бере рядки 0–399?",
+      "fiz": 1798143684.7415,
+      "mono_ns": 4793953000000,
+      "L": 2,
+      "V": {
+        "A": 2,
+        "B": 0,
+        "C": 0
+      }
+    },
+    "received": {
+      "id": "B2",
+      "vuzol": "B",
+      "vyd": "otrymano",
+      "tekst": "від A: Питання: хто бере рядки 0–399?",
+      "fiz": 1798143684.4415,
+      "mono_ns": 4793953000000,
+      "L": 3,
+      "V": {
+        "A": 2,
+        "B": 2,
+        "C": 0
+      },
+      "prychyna": "A2"
+    },
+    "apparent_ms": -299.9999523162842,
+    "elapsed_ms": 0.0,
+    "corrected_ms": 4.768371580921027e-05
+  },
+  "launches": [
+    {
+      "node": "A",
+      "pid": 16532,
+      "start_mono_ns": 4792812000000,
+      "args": []
+    },
+    {
+      "node": "B",
+      "pid": 16052,
+      "start_mono_ns": 4792812000000,
+      "args": []
+    },
+    {
+      "node": "C",
+      "pid": 26252,
+      "start_mono_ns": 4792812000000,
+      "args": []
+    }
+  ],
+  "clean": true,
+  "logical_violations": 0,
+  "causal_pairs": 264,
+  "lamport_valid": 264,
+  "concurrent_pairs": 36,
+  "vector_pairs": 36,
+  "vector_equal": true,
+  "concurrent_example": [
+    {
+      "id": "B3",
+      "vuzol": "B",
+      "vyd": "vlasna",
+      "tekst": "подумав, хто вільний",
+      "fiz": 1798143684.493,
+      "mono_ns": 4794000000000,
+      "L": 4,
+      "V": {
+        "A": 2,
+        "B": 3,
+        "C": 0
+      }
+    },
+    {
+      "id": "C1",
+      "vuzol": "C",
+      "vyd": "vlasna",
+      "tekst": "запустив обчислення",
+      "fiz": 1798143684.6525,
+      "mono_ns": 4793671000000,
+      "L": 1,
+      "V": {
+        "A": 0,
+        "B": 0,
+        "C": 1
+      }
+    }
+  ],
+  "causal_example": [
+    "A2",
+    "C2",
+    "C3"
+  ]
+}
