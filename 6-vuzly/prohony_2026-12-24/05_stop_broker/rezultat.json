@@ -1,0 +1,220 @@
+{
+  "mode": "broker",
+  "run": "39ec97b353434e66854a6bda9951c1f6",
+  "shmatok": 10,
+  "done": 220,
+  "total": 800,
+  "duplicates": 0,
+  "foreign": 0,
+  "reconnected": 0,
+  "reconnect_wait_s": 0.0,
+  "resent": 0,
+  "by_worker": {
+    "P1": 8,
+    "P2": 7,
+    "P3": 7
+  },
+  "events": [
+    {
+      "t_s": 0.006,
+      "event": "start",
+      "blocks": 80
+    },
+    {
+      "t_s": 0.0294,
+      "event": "sent",
+      "blocks": 80
+    },
+    {
+      "t_s": 0.0319,
+      "event": "block",
+      "y0": 0,
+      "y1": 10,
+      "worker": "P1",
+      "done": 10
+    },
+    {
+      "t_s": 0.0349,
+      "event": "block",
+      "y0": 10,
+      "y1": 20,
+      "worker": "P2",
+      "done": 20
+    },
+    {
+      "t_s": 0.0378,
+      "event": "block",
+      "y0": 20,
+      "y1": 30,
+      "worker": "P3",
+      "done": 30
+    },
+    {
+      "t_s": 0.0437,
+      "event": "block",
+      "y0": 30,
+      "y1": 40,
+      "worker": "P1",
+      "done": 40
+    },
+    {
+      "t_s": 0.049,
+      "event": "block",
+      "y0": 40,
+      "y1": 50,
+      "worker": "P2",
+      "done": 50
+    },
+    {
+      "t_s": 0.0524,
+      "event": "block",
+      "y0": 50,
+      "y1": 60,
+      "worker": "P3",
+      "done": 60
+    },
+    {
+      "t_s": 0.0672,
+      "event": "block",
+      "y0": 60,
+      "y1": 70,
+      "worker": "P1",
+      "done": 70
+    },
+    {
+      "t_s": 0.0712,
+      "event": "block",
+      "y0": 70,
+      "y1": 80,
+      "worker": "P3",
+      "done": 80
+    },
+    {
+      "t_s": 0.074,
+      "event": "block",
+      "y0": 80,
+      "y1": 90,
+      "worker": "P2",
+      "done": 90
+    },
+    {
+      "t_s": 0.093,
+      "event": "block",
+      "y0": 90,
+      "y1": 100,
+      "worker": "P1",
+      "done": 100
+    },
+    {
+      "t_s": 0.098,
+      "event": "block",
+      "y0": 100,
+      "y1": 110,
+      "worker": "P3",
+      "done": 110
+    },
+    {
+      "t_s": 0.1112,
+      "event": "block",
+      "y0": 110,
+      "y1": 120,
+      "worker": "P2",
+      "done": 120
+    },
+    {
+      "t_s": 0.1574,
+      "event": "block",
+      "y0": 120,
+      "y1": 130,
+      "worker": "P1",
+      "done": 130
+    },
+    {
+      "t_s": 0.182,
+      "event": "block",
+      "y0": 130,
+      "y1": 140,
+      "worker": "P3",
+      "done": 140
+    },
+    {
+      "t_s": 0.2131,
+      "event": "block",
+      "y0": 140,
+      "y1": 150,
+      "worker": "P2",
+      "done": 150
+    },
+    {
+      "t_s": 0.2503,
+      "event": "block",
+      "y0": 150,
+      "y1": 160,
+      "worker": "P1",
+      "done": 160
+    },
+    {
+      "t_s": 0.2729,
+      "event": "block",
+      "y0": 160,
+      "y1": 170,
+      "worker": "P3",
+      "done": 170
+    },
+    {
+      "t_s": 0.2953,
+      "event": "block",
+      "y0": 170,
+      "y1": 180,
+      "worker": "P2",
+      "done": 180
+    },
+    {
+      "t_s": 0.3673,
+      "event": "block",
+      "y0": 180,
+      "y1": 190,
+      "worker": "P1",
+      "done": 190
+    },
+    {
+      "t_s": 0.4833,
+      "event": "block",
+      "y0": 190,
+      "y1": 200,
+      "worker": "P3",
+      "done": 200
+    },
+    {
+      "t_s": 0.5579,
+      "event": "block",
+      "y0": 200,
+      "y1": 210,
+      "worker": "P2",
+      "done": 210
+    },
+    {
+      "t_s": 0.6745,
+      "event": "block",
+      "y0": 210,
+      "y1": 220,
+      "worker": "P1",
+      "done": 220
+    },
+    {
+      "t_s": 0.7428,
+      "event": "broker_lost",
+      "reason": "ConnectionResetError",
+      "done": 220
+    }
+  ],
+  "seconds": 0.7430684999999357,
+  "dispatch_seconds": 0.02314410000008138,
+  "sha256": null,
+  "expected_sha256": "44a33a7d1ae67fbc245d8320ef414fc64d41a37a82054c0fdadfbee67e793381",
+  "missing": 580,
+  "ok": false,
+  "failure": "брокер недоступний",
+  "baseline_s": 19.398916399999962,
+  "speedup": null
+}

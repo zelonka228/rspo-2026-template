@@ -1,0 +1,14 @@
+{"t_s": 2.031, "event": "start", "node": "broker", "pid": 12584}
+{"t_s": 2.203, "event": "start", "node": "P1", "pid": 23344}
+{"t_s": 2.219, "event": "start", "node": "P2", "pid": 15592}
+{"t_s": 2.219, "event": "start", "node": "P3", "pid": 21192}
+{"t_s": 2.219, "event": "ready", "node": null, "nodes": ["broker", "P1", "P2", "P3"]}
+{"t_s": 3.156, "event": "stop", "node": "broker", "pid": 12584}
+{"t_s": 3.234, "event": "dead", "node": "P3", "code": 0}
+{"t_s": 3.328, "event": "dead", "node": "P2", "code": 0}
+{"t_s": 3.438, "event": "dead", "node": "P1", "code": 0}
+{"t_s": 4.188, "event": "restart", "node": "broker", "pid": 18092, "downtime_s": 1.032, "n": 1}
+{"t_s": 4.281, "event": "restart", "node": "P3", "pid": 18992, "downtime_s": 1.047, "n": 1}
+{"t_s": 4.375, "event": "restart", "node": "P2", "pid": 9040, "downtime_s": 1.047, "n": 1}
+{"t_s": 4.469, "event": "restart", "node": "P1", "pid": 12536, "downtime_s": 1.031, "n": 1}
+{"t_s": 4.984, "event": "down", "node": null}

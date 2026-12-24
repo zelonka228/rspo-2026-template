@@ -1,0 +1,115 @@
+{
+  "sequential": {
+    "mode": "sequential",
+    "seconds": 19.398916399999962,
+    "sha256": "44a33a7d1ae67fbc245d8320ef414fc64d41a37a82054c0fdadfbee67e793381",
+    "W": 1200,
+    "H": 800,
+    "MAX_ITER": 300,
+    "ok": true,
+    "workers": 1
+  },
+  "initial_nodes": [
+    {
+      "imya": "broker",
+      "pid": 13812,
+      "stan": "працює",
+      "perezapuskiv": 0,
+      "sekund": 0.203,
+      "vidnovlennya_s": null
+    },
+    {
+      "imya": "P1",
+      "pid": 20176,
+      "stan": "працює",
+      "perezapuskiv": 0,
+      "sekund": 0.031,
+      "vidnovlennya_s": null
+    },
+    {
+      "imya": "P2",
+      "pid": 18436,
+      "stan": "працює",
+      "perezapuskiv": 0,
+      "sekund": 0.015,
+      "vidnovlennya_s": null
+    },
+    {
+      "imya": "P3",
+      "pid": 13368,
+      "stan": "працює",
+      "perezapuskiv": 0,
+      "sekund": 0.015,
+      "vidnovlennya_s": null
+    }
+  ],
+  "before_stop": {
+    "worker": "P2",
+    "y0": 200,
+    "y1": 210,
+    "run": "fd9c021ae4794d3d9f18640cb6893683"
+  },
+  "stop_trigger_s": 0.985,
+  "fault": {
+    "ok": true,
+    "seconds": 21.895990600000005,
+    "sha256": "44a33a7d1ae67fbc245d8320ef414fc64d41a37a82054c0fdadfbee67e793381",
+    "done": 800,
+    "missing": 0,
+    "by_worker": {
+      "P1": 28,
+      "P3": 27,
+      "P2": 25
+    },
+    "duplicates": 0
+  },
+  "requeue_log": [
+    "[брокер] повертаю в чергу: P2 zavdannya блок 200"
+  ],
+  "same_block_requeued": true,
+  "png_sha256": {
+    "etalon": "3779a2754fd136167adb59cfecde5d2cd701643e073e37d22b042c8b5ca9a824",
+    "fault": "3779a2754fd136167adb59cfecde5d2cd701643e073e37d22b042c8b5ca9a824"
+  },
+  "final_nodes": [
+    {
+      "imya": "broker",
+      "pid": 13812,
+      "stan": "працює",
+      "perezapuskiv": 0,
+      "sekund": 23.016,
+      "vidnovlennya_s": null
+    },
+    {
+      "imya": "P1",
+      "pid": 20176,
+      "stan": "працює",
+      "perezapuskiv": 0,
+      "sekund": 22.844,
+      "vidnovlennya_s": null
+    },
+    {
+      "imya": "P2",
+      "pid": 18336,
+      "stan": "працює",
+      "perezapuskiv": 1,
+      "sekund": 20.391,
+      "vidnovlennya_s": 1.062
+    },
+    {
+      "imya": "P3",
+      "pid": 13368,
+      "stan": "працює",
+      "perezapuskiv": 0,
+      "sekund": 22.828,
+      "vidnovlennya_s": null
+    }
+  ],
+  "p2_recovery": 1.062,
+  "pass": true,
+  "stand_exit": 0,
+  "ports_closed": {
+    "53030": true,
+    "53090": true
+  }
+}

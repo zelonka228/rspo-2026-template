@@ -1,0 +1,6 @@
+{"t_s": 2.047, "event": "start", "node": "broker", "pid": 18944}
+{"t_s": 2.219, "event": "start", "node": "P1", "pid": 12088}
+{"t_s": 2.235, "event": "start", "node": "P2", "pid": 6624}
+{"t_s": 2.235, "event": "start", "node": "P3", "pid": 18904}
+{"t_s": 2.235, "event": "ready", "node": null, "nodes": ["broker", "P1", "P2", "P3"]}
+{"t_s": 10.313, "event": "down", "node": null}

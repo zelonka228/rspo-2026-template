@@ -1,0 +1,158 @@
+{
+  "delay_ms": 0,
+  "chunk": 10,
+  "fault": [
+    "pauza",
+    "P2",
+    15
+  ],
+  "visibility_s": 4,
+  "recover": false,
+  "launcher_pid": 416,
+  "before": [
+    {
+      "imya": "broker",
+      "pid": 10704,
+      "stan": "працює",
+      "perezapuskiv": 0,
+      "sekund": 0.187,
+      "vidnovlennya_s": null
+    },
+    {
+      "imya": "P1",
+      "pid": 24632,
+      "stan": "працює",
+      "perezapuskiv": 0,
+      "sekund": 0.015,
+      "vidnovlennya_s": null
+    },
+    {
+      "imya": "P2",
+      "pid": 23932,
+      "stan": "працює",
+      "perezapuskiv": 0,
+      "sekund": 0.015,
+      "vidnovlennya_s": null
+    },
+    {
+      "imya": "P3",
+      "pid": 24156,
+      "stan": "працює",
+      "perezapuskiv": 0,
+      "sekund": 0.0,
+      "vidnovlennya_s": null
+    }
+  ],
+  "ready_s": 2.4220000000000255,
+  "fault_at_s": 0.703,
+  "in_flight": [
+    {
+      "worker": "P2",
+      "y0": 220,
+      "y1": 230,
+      "run": "9a45d92087aa4ae5b3c505f92bb44a43"
+    }
+  ],
+  "fault_response": {
+    "ok": true
+  },
+  "coordinator_returncode": 0,
+  "coord_wall_s": 12.0,
+  "after": [
+    {
+      "imya": "broker",
+      "pid": 10704,
+      "stan": "працює",
+      "perezapuskiv": 0,
+      "sekund": 16.265,
+      "vidnovlennya_s": null
+    },
+    {
+      "imya": "P1",
+      "pid": 24632,
+      "stan": "працює",
+      "perezapuskiv": 0,
+      "sekund": 16.093,
+      "vidnovlennya_s": null
+    },
+    {
+      "imya": "P2",
+      "pid": 23932,
+      "stan": "працює",
+      "perezapuskiv": 0,
+      "sekund": 16.093,
+      "vidnovlennya_s": null
+    },
+    {
+      "imya": "P3",
+      "pid": 24156,
+      "stan": "працює",
+      "perezapuskiv": 0,
+      "sekund": 16.078,
+      "vidnovlennya_s": null
+    }
+  ],
+  "broker_after": {
+    "cherhy": {
+      "zavdannya": 0,
+      "rezultaty": 1
+    },
+    "v_roboti": 0,
+    "zavdannya_v_roboti": [],
+    "pidpysnyky": {},
+    "lichylnyky": {
+      "покладено": 161,
+      "видано": 161,
+      "підтверджено": 160,
+      "таймаут видимості": 1,
+      "запізніле підтвердження": 1
+    },
+    "pidtverdzhennya": true
+  },
+  "result": {
+    "mode": "broker",
+    "run": "9a45d92087aa4ae5b3c505f92bb44a43",
+    "shmatok": 10,
+    "done": 800,
+    "total": 800,
+    "duplicates": 0,
+    "foreign": 0,
+    "reconnected": 0,
+    "reconnect_wait_s": 0.0,
+    "resent": 0,
+    "by_worker": {
+      "P2": 7,
+      "P1": 37,
+      "P3": 36
+    },
+    "broker_status": {
+      "cherhy": {
+        "zavdannya": 0,
+        "rezultaty": 0
+      },
+      "v_roboti": 0,
+      "zavdannya_v_roboti": [],
+      "pidpysnyky": {},
+      "lichylnyky": {
+        "покладено": 160,
+        "видано": 161,
+        "підтверджено": 160,
+        "таймаут видимості": 1
+      },
+      "pidtverdzhennya": true
+    },
+    "seconds": 11.72159929999998,
+    "dispatch_seconds": 0.02111220000006142,
+    "sha256": "44a33a7d1ae67fbc245d8320ef414fc64d41a37a82054c0fdadfbee67e793381",
+    "expected_sha256": "44a33a7d1ae67fbc245d8320ef414fc64d41a37a82054c0fdadfbee67e793381",
+    "missing": 0,
+    "ok": true,
+    "failure": null,
+    "baseline_s": 19.398916399999962,
+    "speedup": 1.6549718091796566
+  },
+  "down": {
+    "ok": true
+  },
+  "launcher_exit": 0
+}

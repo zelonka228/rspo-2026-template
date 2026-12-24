@@ -1,0 +1,2 @@
+локально: 7.456 с · SHA256 44a33a7d1ae67fbc245d8320ef414fc64d41a37a82054c0fdadfbee67e793381 · 1200×800
+RESULT {"mode": "pool", "seconds": 7.4559080999997605, "sha256": "44a33a7d1ae67fbc245d8320ef414fc64d41a37a82054c0fdadfbee67e793381", "W": 1200, "H": 800, "MAX_ITER": 300, "ok": true, "workers": 3}

@@ -1,0 +1,7 @@
+__pycache__/
+/zhurnaly/
+/run.json
+/mandelbrot.png
+/etalon.png
+/novi_prohony/
+!/prohony_2026-12-24/**/*.png
