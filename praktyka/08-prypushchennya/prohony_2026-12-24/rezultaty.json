@@ -1,0 +1,211 @@
+{
+  "started": "2026-12-24T21:33:28+02:00",
+  "python": "3.12.10",
+  "system": "Windows",
+  "rows": [
+    {
+      "case": "00_direct",
+      "proxy": null,
+      "client": [],
+      "planned": 10,
+      "confirmed": 10,
+      "failed": 0,
+      "attempts": 10,
+      "retries": 0,
+      "records": 10,
+      "keys": 0,
+      "dedup_replies": 0,
+      "seconds": 0.016967
+    },
+    {
+      "case": "01_delay",
+      "proxy": [
+        "--zatrymka",
+        "300"
+      ],
+      "client": [],
+      "planned": 10,
+      "confirmed": 10,
+      "failed": 0,
+      "attempts": 10,
+      "retries": 0,
+      "records": 10,
+      "keys": 0,
+      "dedup_replies": 0,
+      "seconds": 6.038056
+    },
+    {
+      "case": "01b_delay_timeout",
+      "proxy": [
+        "--zatrymka",
+        "300"
+      ],
+      "client": [
+        "--taimaut",
+        "2"
+      ],
+      "planned": 10,
+      "confirmed": 10,
+      "failed": 0,
+      "attempts": 10,
+      "retries": 0,
+      "records": 10,
+      "keys": 0,
+      "dedup_replies": 0,
+      "seconds": 6.057588
+    },
+    {
+      "case": "02_lost_reply",
+      "proxy": [
+        "--vtratyty-vidpovid",
+        "0.5",
+        "--nasinnia",
+        "7"
+      ],
+      "client": [
+        "--taimaut",
+        "2"
+      ],
+      "planned": 10,
+      "confirmed": 3,
+      "failed": 7,
+      "attempts": 10,
+      "retries": 0,
+      "records": 10,
+      "keys": 0,
+      "dedup_replies": 0,
+      "seconds": 0.032333
+    },
+    {
+      "case": "03_retry",
+      "proxy": [
+        "--vtratyty-vidpovid",
+        "0.5",
+        "--nasinnia",
+        "7"
+      ],
+      "client": [
+        "--taimaut",
+        "2",
+        "--sprob",
+        "4"
+      ],
+      "planned": 10,
+      "confirmed": 9,
+      "failed": 1,
+      "attempts": 23,
+      "retries": 13,
+      "records": 23,
+      "keys": 0,
+      "dedup_replies": 0,
+      "seconds": 4.084814
+    },
+    {
+      "case": "04_key",
+      "proxy": [
+        "--vtratyty-vidpovid",
+        "0.5",
+        "--nasinnia",
+        "7"
+      ],
+      "client": [
+        "--bezpechno"
+      ],
+      "planned": 10,
+      "confirmed": 9,
+      "failed": 1,
+      "attempts": 23,
+      "retries": 13,
+      "records": 10,
+      "keys": 10,
+      "dedup_replies": 7,
+      "seconds": 4.117923
+    },
+    {
+      "case": "05a_free_short",
+      "proxy": [],
+      "client": [
+        "--kilkist",
+        "5",
+        "--taimaut",
+        "4"
+      ],
+      "planned": 5,
+      "confirmed": 5,
+      "failed": 0,
+      "attempts": 5,
+      "retries": 0,
+      "records": 5,
+      "keys": 0,
+      "dedup_replies": 0,
+      "seconds": 0.015693
+    },
+    {
+      "case": "05b_limited_short",
+      "proxy": [
+        "--shvydkist",
+        "200"
+      ],
+      "client": [
+        "--kilkist",
+        "5",
+        "--taimaut",
+        "4"
+      ],
+      "planned": 5,
+      "confirmed": 5,
+      "failed": 0,
+      "attempts": 5,
+      "retries": 0,
+      "records": 5,
+      "keys": 0,
+      "dedup_replies": 0,
+      "seconds": 1.658892
+    },
+    {
+      "case": "05c_free_long",
+      "proxy": [],
+      "client": [
+        "--kilkist",
+        "5",
+        "--taimaut",
+        "4",
+        "--bajt-prymitky",
+        "256"
+      ],
+      "planned": 5,
+      "confirmed": 5,
+      "failed": 0,
+      "attempts": 5,
+      "retries": 0,
+      "records": 5,
+      "keys": 0,
+      "dedup_replies": 0,
+      "seconds": 0.029788
+    },
+    {
+      "case": "05d_limited_long",
+      "proxy": [
+        "--shvydkist",
+        "200"
+      ],
+      "client": [
+        "--kilkist",
+        "5",
+        "--taimaut",
+        "4",
+        "--bajt-prymitky",
+        "256"
+      ],
+      "planned": 5,
+      "confirmed": 5,
+      "failed": 0,
+      "attempts": 5,
+      "retries": 0,
+      "records": 5,
+      "keys": 0,
+      "dedup_replies": 0,
+      "seconds": 8.042973
+    }
+  ]
+}

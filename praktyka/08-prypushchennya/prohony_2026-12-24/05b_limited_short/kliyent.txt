@@ -1,0 +1,12 @@
+python kliyent.py --port 49348 --port-stanu 49345 --json --kilkist 5 --taimaut 4
+[клієнт] порт 49348 · таймаут 4.0 · спроб 1 · ключ ні
+    1. {'status': 'ok', 'vsogo': 1, 'povtor': False} · 329 мс
+    2. {'status': 'ok', 'vsogo': 2, 'povtor': False} · 323 мс
+    3. {'status': 'ok', 'vsogo': 3, 'povtor': False} · 324 мс
+    4. {'status': 'ok', 'vsogo': 4, 'povtor': False} · 341 мс
+    5. {'status': 'ok', 'vsogo': 5, 'povtor': False} · 342 мс
+
+[клієнт] надіслано успішно 5 з 5 · помилок 0 · зайвих спроб 0 · разом 1.66 с
+[служба] у журналі записів: 5 · унікальних ключів: 0
+✔ рівно стільки, скільки надсилали
+RESULT {"planned": 5, "confirmed": 5, "failed": 0, "attempts": 5, "retries": 0, "records": 5, "keys": 0, "dedup_replies": 0, "seconds": 1.658892}

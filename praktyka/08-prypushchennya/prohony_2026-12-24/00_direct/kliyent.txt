@@ -1,0 +1,17 @@
+python kliyent.py --port 65472 --port-stanu 65472 --json
+[клієнт] порт 65472 · таймаут None · спроб 1 · ключ ні
+    1. {'status': 'ok', 'vsogo': 1, 'povtor': False} · 7 мс
+    2. {'status': 'ok', 'vsogo': 2, 'povtor': False} · 1 мс
+    3. {'status': 'ok', 'vsogo': 3, 'povtor': False} · 1 мс
+    4. {'status': 'ok', 'vsogo': 4, 'povtor': False} · 1 мс
+    5. {'status': 'ok', 'vsogo': 5, 'povtor': False} · 1 мс
+    6. {'status': 'ok', 'vsogo': 6, 'povtor': False} · 1 мс
+    7. {'status': 'ok', 'vsogo': 7, 'povtor': False} · 1 мс
+    8. {'status': 'ok', 'vsogo': 8, 'povtor': False} · 1 мс
+    9. {'status': 'ok', 'vsogo': 9, 'povtor': False} · 1 мс
+   10. {'status': 'ok', 'vsogo': 10, 'povtor': False} · 1 мс
+
+[клієнт] надіслано успішно 10 з 10 · помилок 0 · зайвих спроб 0 · разом 0.02 с
+[служба] у журналі записів: 10 · унікальних ключів: 0
+✔ рівно стільки, скільки надсилали
+RESULT {"planned": 10, "confirmed": 10, "failed": 0, "attempts": 10, "retries": 0, "records": 10, "keys": 0, "dedup_replies": 0, "seconds": 0.016967}

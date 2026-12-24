@@ -1,0 +1,17 @@
+python kliyent.py --port 49216 --port-stanu 49213 --json --taimaut 2 --sprob 4
+[клієнт] порт 49216 · таймаут 2.0 · спроб 4 · ключ ні
+    1. {'status': 'ok', 'vsogo': 3, 'povtor': False} · 613 мс · спроб 3
+    2. {'status': 'ok', 'vsogo': 5, 'povtor': False} · 206 мс · спроб 2
+    3. {'status': 'ok', 'vsogo': 8, 'povtor': False} · 609 мс · спроб 3
+    4. ❌ ConnectionError: з'єднання закрито без відповіді · 1412 мс
+    5. {'status': 'ok', 'vsogo': 14, 'povtor': False} · 205 мс · спроб 2
+    6. {'status': 'ok', 'vsogo': 17, 'povtor': False} · 623 мс · спроб 3
+    7. {'status': 'ok', 'vsogo': 18, 'povtor': False} · 3 мс
+    8. {'status': 'ok', 'vsogo': 19, 'povtor': False} · 3 мс
+    9. {'status': 'ok', 'vsogo': 21, 'povtor': False} · 205 мс · спроб 2
+   10. {'status': 'ok', 'vsogo': 23, 'povtor': False} · 206 мс · спроб 2
+
+[клієнт] надіслано успішно 9 з 10 · помилок 1 · зайвих спроб 13 · разом 4.08 с
+[служба] у журналі записів: 23 · унікальних ключів: 0
+⚠️  ДУБЛІКАТИ: служба записала 23 замість 10 — повтори порахувались як нові записи (13 зайвих)
+RESULT {"planned": 10, "confirmed": 9, "failed": 1, "attempts": 23, "retries": 13, "records": 23, "keys": 0, "dedup_replies": 0, "seconds": 4.084814}
