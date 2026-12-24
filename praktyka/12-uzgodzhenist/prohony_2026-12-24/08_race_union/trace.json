@@ -1,0 +1,157 @@
+{
+  "pids": {
+    "R1": 25688,
+    "R2": 1380,
+    "R3": 1892
+  },
+  "delay_ms": 300,
+  "lww": false,
+  "skew_R3": null,
+  "naive_delete": false,
+  "events": [
+    {
+      "via": "rpc",
+      "node": "R3",
+      "request": {
+        "dia": "dodaty",
+        "kliuch": "zamiry",
+        "znach": "Запис R3"
+      },
+      "start_s": 0.3732718000001114,
+      "ms": 1.6770000001997687,
+      "response": {
+        "ok": true,
+        "versiya": {
+          "znach": [
+            {
+              "id": "06b888",
+              "tekst": "Запис R3",
+              "vuzol": "R3"
+            }
+          ],
+          "ts": 1798145172.6797,
+          "vuzol": "R3"
+        }
+      }
+    },
+    {
+      "via": "rpc",
+      "node": "R1",
+      "request": {
+        "dia": "dodaty",
+        "kliuch": "zamiry",
+        "znach": "Запис R1"
+      },
+      "start_s": 0.3733497000002899,
+      "ms": 1.9090999994659796,
+      "response": {
+        "ok": true,
+        "versiya": {
+          "znach": [
+            {
+              "id": "29b111",
+              "tekst": "Запис R1",
+              "vuzol": "R1"
+            }
+          ],
+          "ts": 1798145172.1797,
+          "vuzol": "R1"
+        }
+      }
+    },
+    {
+      "via": "cli",
+      "args": [
+        "stan"
+      ],
+      "start_s": 0.6889265999998315,
+      "result": {
+        "R1": {
+          "ok": true,
+          "imya": "R1",
+          "dani": {
+            "zamiry": {
+              "znach": [
+                {
+                  "id": "06b888",
+                  "tekst": "Запис R3",
+                  "vuzol": "R3"
+                },
+                {
+                  "id": "29b111",
+                  "tekst": "Запис R1",
+                  "vuzol": "R1"
+                }
+              ],
+              "ts": 1798145172.6797,
+              "vuzol": "R3"
+            }
+          },
+          "rozirvano": [],
+          "lich": {
+            "записів": 1,
+            "реплікацій прийнято": 1,
+            "реплікацій загублено в розриві": 0
+          }
+        },
+        "R2": {
+          "ok": true,
+          "imya": "R2",
+          "dani": {
+            "zamiry": {
+              "znach": [
+                {
+                  "id": "06b888",
+                  "tekst": "Запис R3",
+                  "vuzol": "R3"
+                },
+                {
+                  "id": "29b111",
+                  "tekst": "Запис R1",
+                  "vuzol": "R1"
+                }
+              ],
+              "ts": 1798145172.6797,
+              "vuzol": "R3"
+            }
+          },
+          "rozirvano": [],
+          "lich": {
+            "записів": 0,
+            "реплікацій прийнято": 2,
+            "реплікацій загублено в розриві": 0
+          }
+        },
+        "R3": {
+          "ok": true,
+          "imya": "R3",
+          "dani": {
+            "zamiry": {
+              "znach": [
+                {
+                  "id": "06b888",
+                  "tekst": "Запис R3",
+                  "vuzol": "R3"
+                },
+                {
+                  "id": "29b111",
+                  "tekst": "Запис R1",
+                  "vuzol": "R1"
+                }
+              ],
+              "ts": 1798145172.6797,
+              "vuzol": "R3"
+            }
+          },
+          "rozirvano": [],
+          "lich": {
+            "записів": 1,
+            "реплікацій прийнято": 1,
+            "реплікацій загублено в розриві": 0
+          }
+        }
+      }
+    }
+  ],
+  "clean": true
+}

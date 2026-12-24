@@ -1,0 +1,46 @@
+python kliyent_kv.py dodaty zamiry "Спільний: 9.8 с" --do R1 --port-baza 51751 --json
+RESULT {"response": {"ok": true, "versiya": {"znach": [{"id": "300bf7", "tekst": "Спільний: 9.8 с", "vuzol": "R1"}], "ts": 1798145152.4365, "vuzol": "R1"}}, "ms": 7.876799999394279}
+✔ R1, W=1, за 8 мс → 1 зап.: Спільний: 9.8 с [R1]
+
+python kliyent_kv.py rozryv R3 --port-baza 51751 --json
+RESULT {"ok": true, "partition": [["R3"], ["R1", "R2"]]}
+✂ R3 | R1 + R2 — зв'язку між ними немає
+
+python kliyent_kv.py dodaty zamiry "Меншість, W=2" --do R3 --W 2 --port-baza 51751 --json
+RESULT {"response": {"ok": false, "chomu": "відмовлено: доступних копій 1, потрібно W=2"}, "ms": 6.392399999640475}
+❌ R3, W=2, за 6 мс: відмовлено: доступних копій 1, потрібно W=2
+
+python kliyent_kv.py dodaty zamiry "Більшість, W=2" --do R1 --W 2 --port-baza 51751 --json
+RESULT {"response": {"ok": true, "versiya": {"znach": [{"id": "300bf7", "tekst": "Спільний: 9.8 с", "vuzol": "R1"}, {"id": "de3a48", "tekst": "Більшість, W=2", "vuzol": "R1"}], "ts": 1798145153.2712, "vuzol": "R1"}}, "ms": 308.52129999948374}
+✔ R1, W=2, за 309 мс → 2 зап.: Спільний: 9.8 с [R1]; Більшість, W=2 [R1]
+
+python kliyent_kv.py chytaty zamiry --z R3 --R 2 --port-baza 51751 --json
+RESULT {"response": {"ok": false, "chomu": "відмовлено: доступних копій 1, потрібно R=2"}, "ms": 6.38509999953385}
+❌ R3, R=2, за 6 мс: відмовлено: доступних копій 1, потрібно R=2
+
+python kliyent_kv.py chytaty zamiry --z R3 --port-baza 51751 --json
+RESULT {"response": {"ok": true, "versiya": {"znach": [{"id": "300bf7", "tekst": "Спільний: 9.8 с", "vuzol": "R1"}], "ts": 1798145152.4365, "vuzol": "R1"}, "vid": ["R3"]}, "ms": 6.267100000513892}
+R3, R=1, за 6 мс → 1 зап.: Спільний: 9.8 с [R1]
+
+python kliyent_kv.py stan --port-baza 51751 --json
+R1 · ✂ без зв'язку з R3
+   zamiry: 2 зап.: Спільний: 9.8 с [R1]; Більшість, W=2 [R1]
+R2 · ✂ без зв'язку з R3
+   zamiry: 2 зап.: Спільний: 9.8 с [R1]; Більшість, W=2 [R1]
+R3 · ✂ без зв'язку з R1, R2
+   zamiry: 1 зап.: Спільний: 9.8 с [R1]
+RESULT {"R1": {"ok": true, "imya": "R1", "dani": {"zamiry": {"znach": [{"id": "300bf7", "tekst": "Спільний: 9.8 с", "vuzol": "R1"}, {"id": "de3a48", "tekst": "Більшість, W=2", "vuzol": "R1"}], "ts": 1798145153.2712, "vuzol": "R1"}}, "rozirvano": ["R3"], "lich": {"записів": 2, "реплікацій прийнято": 0, "реплікацій загублено в розриві": 1}}, "R2": {"ok": true, "imya": "R2", "dani": {"zamiry": {"znach": [{"id": "300bf7", "tekst": "Спільний: 9.8 с", "vuzol": "R1"}, {"id": "de3a48", "tekst": "Більшість, W=2", "vuzol": "R1"}], "ts": 1798145153.2712, "vuzol": "R1"}}, "rozirvano": ["R3"], "lich": {"записів": 0, "реплікацій прийнято": 2, "реплікацій загублено в розриві": 0}}, "R3": {"ok": true, "imya": "R3", "dani": {"zamiry": {"znach": [{"id": "300bf7", "tekst": "Спільний: 9.8 с", "vuzol": "R1"}], "ts": 1798145152.4365, "vuzol": "R1"}}, "rozirvano": ["R1", "R2"], "lich": {"записів": 0, "реплікацій прийнято": 1, "реплікацій загублено в розриві": 0}}}
+
+python kliyent_kv.py zyednaty --port-baza 51751 --json
+RESULT {"ok": true}
+🔗 зв'язок відновлено; репліки обмінюються даними (зачекайте ~1 с і дивіться `stan`)
+
+python kliyent_kv.py stan --port-baza 51751 --json
+R1
+   zamiry: 2 зап.: Спільний: 9.8 с [R1]; Більшість, W=2 [R1]
+R2
+   zamiry: 2 зап.: Спільний: 9.8 с [R1]; Більшість, W=2 [R1]
+R3
+   zamiry: 2 зап.: Спільний: 9.8 с [R1]; Більшість, W=2 [R1]
+RESULT {"R1": {"ok": true, "imya": "R1", "dani": {"zamiry": {"znach": [{"id": "300bf7", "tekst": "Спільний: 9.8 с", "vuzol": "R1"}, {"id": "de3a48", "tekst": "Більшість, W=2", "vuzol": "R1"}], "ts": 1798145153.2712, "vuzol": "R1"}}, "rozirvano": [], "lich": {"записів": 2, "реплікацій прийнято": 2, "реплікацій загублено в розриві": 1}}, "R2": {"ok": true, "imya": "R2", "dani": {"zamiry": {"znach": [{"id": "300bf7", "tekst": "Спільний: 9.8 с", "vuzol": "R1"}, {"id": "de3a48", "tekst": "Більшість, W=2", "vuzol": "R1"}], "ts": 1798145153.2712, "vuzol": "R1"}}, "rozirvano": [], "lich": {"записів": 0, "реплікацій прийнято": 4, "реплікацій загублено в розриві": 0}}, "R3": {"ok": true, "imya": "R3", "dani": {"zamiry": {"znach": [{"id": "300bf7", "tekst": "Спільний: 9.8 с", "vuzol": "R1"}, {"id": "de3a48", "tekst": "Більшість, W=2", "vuzol": "R1"}], "ts": 1798145153.2712, "vuzol": "R1"}}, "rozirvano": [], "lich": {"записів": 0, "реплікацій прийнято": 3, "реплікацій загублено в розриві": 0}}}
+

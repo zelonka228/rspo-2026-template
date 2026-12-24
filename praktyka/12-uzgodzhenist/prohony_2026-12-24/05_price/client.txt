@@ -1,0 +1,112 @@
+python kliyent_kv.py dodaty price-W1-0 Запис --do R1 --W 1 --port-baza 51751 --json
+RESULT {"response": {"ok": true, "versiya": {"znach": [{"id": "368bca", "tekst": "Запис", "vuzol": "R1"}], "ts": 1798145155.8935, "vuzol": "R1"}}, "ms": 7.12649999968562}
+✔ R1, W=1, за 7 мс → 1 зап.: Запис [R1]
+
+python kliyent_kv.py dodaty price-W1-1 Запис --do R1 --W 1 --port-baza 51751 --json
+RESULT {"response": {"ok": true, "versiya": {"znach": [{"id": "e2125d", "tekst": "Запис", "vuzol": "R1"}], "ts": 1798145156.0604, "vuzol": "R1"}}, "ms": 7.373399999778485}
+✔ R1, W=1, за 7 мс → 1 зап.: Запис [R1]
+
+python kliyent_kv.py dodaty price-W1-2 Запис --do R1 --W 1 --port-baza 51751 --json
+RESULT {"response": {"ok": true, "versiya": {"znach": [{"id": "c98981", "tekst": "Запис", "vuzol": "R1"}], "ts": 1798145156.223, "vuzol": "R1"}}, "ms": 6.963400000131514}
+✔ R1, W=1, за 7 мс → 1 зап.: Запис [R1]
+
+python kliyent_kv.py dodaty price-W2-0 Запис --do R1 --W 2 --port-baza 51751 --json
+RESULT {"response": {"ok": true, "versiya": {"znach": [{"id": "cd8481", "tekst": "Запис", "vuzol": "R1"}], "ts": 1798145156.3844, "vuzol": "R1"}}, "ms": 308.62940000042727}
+✔ R1, W=2, за 309 мс → 1 зап.: Запис [R1]
+
+python kliyent_kv.py dodaty price-W2-1 Запис --do R1 --W 2 --port-baza 51751 --json
+RESULT {"response": {"ok": true, "versiya": {"znach": [{"id": "e7b5e9", "tekst": "Запис", "vuzol": "R1"}], "ts": 1798145156.8492, "vuzol": "R1"}}, "ms": 308.63159999989875}
+✔ R1, W=2, за 309 мс → 1 зап.: Запис [R1]
+
+python kliyent_kv.py dodaty price-W2-2 Запис --do R1 --W 2 --port-baza 51751 --json
+RESULT {"response": {"ok": true, "versiya": {"znach": [{"id": "67c6b5", "tekst": "Запис", "vuzol": "R1"}], "ts": 1798145157.3164, "vuzol": "R1"}}, "ms": 309.3457999993916}
+✔ R1, W=2, за 309 мс → 1 зап.: Запис [R1]
+
+python kliyent_kv.py dodaty price-W3-0 Запис --do R1 --W 3 --port-baza 51751 --json
+RESULT {"response": {"ok": true, "versiya": {"znach": [{"id": "f582c7", "tekst": "Запис", "vuzol": "R1"}], "ts": 1798145157.7803, "vuzol": "R1"}}, "ms": 308.64670000028127}
+✔ R1, W=3, за 309 мс → 1 зап.: Запис [R1]
+
+python kliyent_kv.py dodaty price-W3-1 Запис --do R1 --W 3 --port-baza 51751 --json
+RESULT {"response": {"ok": true, "versiya": {"znach": [{"id": "d18708", "tekst": "Запис", "vuzol": "R1"}], "ts": 1798145158.2521, "vuzol": "R1"}}, "ms": 309.13500000042404}
+✔ R1, W=3, за 309 мс → 1 зап.: Запис [R1]
+
+python kliyent_kv.py dodaty price-W3-2 Запис --do R1 --W 3 --port-baza 51751 --json
+RESULT {"response": {"ok": true, "versiya": {"znach": [{"id": "46964d", "tekst": "Запис", "vuzol": "R1"}], "ts": 1798145158.7139, "vuzol": "R1"}}, "ms": 309.1687999994974}
+✔ R1, W=3, за 309 мс → 1 зап.: Запис [R1]
+
+python kliyent_kv.py dodaty readprice Спільне --do R1 --port-baza 51751 --json
+RESULT {"response": {"ok": true, "versiya": {"znach": [{"id": "4f0171", "tekst": "Спільне", "vuzol": "R1"}], "ts": 1798145159.1749, "vuzol": "R1"}}, "ms": 7.020699999884528}
+✔ R1, W=1, за 7 мс → 1 зап.: Спільне [R1]
+
+python kliyent_kv.py chytaty readprice --z R1 --R 1 --port-baza 51751 --json
+RESULT {"response": {"ok": true, "versiya": {"znach": [{"id": "4f0171", "tekst": "Спільне", "vuzol": "R1"}], "ts": 1798145159.1749, "vuzol": "R1"}, "vid": ["R1"]}, "ms": 6.043200000021898}
+R1, R=1, за 6 мс → 1 зап.: Спільне [R1]
+
+python kliyent_kv.py chytaty readprice --z R1 --R 1 --port-baza 51751 --json
+RESULT {"response": {"ok": true, "versiya": {"znach": [{"id": "4f0171", "tekst": "Спільне", "vuzol": "R1"}], "ts": 1798145159.1749, "vuzol": "R1"}, "vid": ["R1"]}, "ms": 6.275100000493694}
+R1, R=1, за 6 мс → 1 зап.: Спільне [R1]
+
+python kliyent_kv.py chytaty readprice --z R1 --R 1 --port-baza 51751 --json
+RESULT {"response": {"ok": true, "versiya": {"znach": [{"id": "4f0171", "tekst": "Спільне", "vuzol": "R1"}], "ts": 1798145159.1749, "vuzol": "R1"}, "vid": ["R1"]}, "ms": 6.6948000003321795}
+R1, R=1, за 7 мс → 1 зап.: Спільне [R1]
+
+python kliyent_kv.py chytaty readprice --z R1 --R 2 --port-baza 51751 --json
+RESULT {"response": {"ok": true, "versiya": {"znach": [{"id": "4f0171", "tekst": "Спільне", "vuzol": "R1"}], "ts": 1798145159.1749, "vuzol": "R1"}, "vid": ["R1", "R2"]}, "ms": 7.797900000696245}
+R1+R2, R=2, за 8 мс → 1 зап.: Спільне [R1]
+
+python kliyent_kv.py chytaty readprice --z R1 --R 2 --port-baza 51751 --json
+RESULT {"response": {"ok": true, "versiya": {"znach": [{"id": "4f0171", "tekst": "Спільне", "vuzol": "R1"}], "ts": 1798145159.1749, "vuzol": "R1"}, "vid": ["R1", "R2"]}, "ms": 8.216100000026927}
+R1+R2, R=2, за 8 мс → 1 зап.: Спільне [R1]
+
+python kliyent_kv.py chytaty readprice --z R1 --R 2 --port-baza 51751 --json
+RESULT {"response": {"ok": true, "versiya": {"znach": [{"id": "4f0171", "tekst": "Спільне", "vuzol": "R1"}], "ts": 1798145159.1749, "vuzol": "R1"}, "vid": ["R1", "R2"]}, "ms": 7.559200000287092}
+R1+R2, R=2, за 8 мс → 1 зап.: Спільне [R1]
+
+python kliyent_kv.py chytaty readprice --z R1 --R 3 --port-baza 51751 --json
+RESULT {"response": {"ok": true, "versiya": {"znach": [{"id": "4f0171", "tekst": "Спільне", "vuzol": "R1"}], "ts": 1798145159.1749, "vuzol": "R1"}, "vid": ["R1", "R2", "R3"]}, "ms": 9.021799999572977}
+R1+R2+R3, R=3, за 9 мс → 1 зап.: Спільне [R1]
+
+python kliyent_kv.py chytaty readprice --z R1 --R 3 --port-baza 51751 --json
+RESULT {"response": {"ok": true, "versiya": {"znach": [{"id": "4f0171", "tekst": "Спільне", "vuzol": "R1"}], "ts": 1798145159.1749, "vuzol": "R1"}, "vid": ["R1", "R2", "R3"]}, "ms": 9.346199999527016}
+R1+R2+R3, R=3, за 9 мс → 1 зап.: Спільне [R1]
+
+python kliyent_kv.py chytaty readprice --z R1 --R 3 --port-baza 51751 --json
+RESULT {"response": {"ok": true, "versiya": {"znach": [{"id": "4f0171", "tekst": "Спільне", "vuzol": "R1"}], "ts": 1798145159.1749, "vuzol": "R1"}, "vid": ["R1", "R2", "R3"]}, "ms": 9.514399999716261}
+R1+R2+R3, R=3, за 10 мс → 1 зап.: Спільне [R1]
+
+python kliyent_kv.py dodaty uncertain "W=3 відмова, але дані" --do R1 --W 3 --port-baza 51751 --json
+RESULT {"response": {"ok": false, "chomu": "кворуму немає: підтвердили 1 з 2 — але запис уже лежить на R1"}, "ms": 2815.4367999995884}
+❌ R1, W=3, за 2815 мс: кворуму немає: підтвердили 1 з 2 — але запис уже лежить на R1
+
+python kliyent_kv.py chytaty uncertain --z R1 --R 1 --port-baza 51751 --json
+RESULT {"response": {"ok": true, "versiya": {"znach": [{"id": "b1cebd", "tekst": "W=3 відмова, але дані", "vuzol": "R1"}], "ts": 1798145161.1609, "vuzol": "R1"}, "vid": ["R1"]}, "ms": 30.343700000230456}
+R1, R=1, за 30 мс → 1 зап.: W=3 відмова, але дані [R1]
+
+python kliyent_kv.py stan --port-baza 51751 --json
+R1
+   price-W1-0: 1 зап.: Запис [R1]
+   price-W1-1: 1 зап.: Запис [R1]
+   price-W1-2: 1 зап.: Запис [R1]
+   price-W2-0: 1 зап.: Запис [R1]
+   price-W2-1: 1 зап.: Запис [R1]
+   price-W2-2: 1 зап.: Запис [R1]
+   price-W3-0: 1 зап.: Запис [R1]
+   price-W3-1: 1 зап.: Запис [R1]
+   price-W3-2: 1 зап.: Запис [R1]
+   readprice: 1 зап.: Спільне [R1]
+   uncertain: 1 зап.: W=3 відмова, але дані [R1]
+R2: недоступна
+R3
+   price-W1-0: 1 зап.: Запис [R1]
+   price-W1-1: 1 зап.: Запис [R1]
+   price-W1-2: 1 зап.: Запис [R1]
+   price-W2-0: 1 зап.: Запис [R1]
+   price-W2-1: 1 зап.: Запис [R1]
+   price-W2-2: 1 зап.: Запис [R1]
+   price-W3-0: 1 зап.: Запис [R1]
+   price-W3-1: 1 зап.: Запис [R1]
+   price-W3-2: 1 зап.: Запис [R1]
+   readprice: 1 зап.: Спільне [R1]
+   uncertain: 1 зап.: W=3 відмова, але дані [R1]
+RESULT {"R1": {"ok": true, "imya": "R1", "dani": {"price-W1-0": {"znach": [{"id": "368bca", "tekst": "Запис", "vuzol": "R1"}], "ts": 1798145155.8935, "vuzol": "R1"}, "price-W1-1": {"znach": [{"id": "e2125d", "tekst": "Запис", "vuzol": "R1"}], "ts": 1798145156.0604, "vuzol": "R1"}, "price-W1-2": {"znach": [{"id": "c98981", "tekst": "Запис", "vuzol": "R1"}], "ts": 1798145156.223, "vuzol": "R1"}, "price-W2-0": {"znach": [{"id": "cd8481", "tekst": "Запис", "vuzol": "R1"}], "ts": 1798145156.3844, "vuzol": "R1"}, "price-W2-1": {"znach": [{"id": "e7b5e9", "tekst": "Запис", "vuzol": "R1"}], "ts": 1798145156.8492, "vuzol": "R1"}, "price-W2-2": {"znach": [{"id": "67c6b5", "tekst": "Запис", "vuzol": "R1"}], "ts": 1798145157.3164, "vuzol": "R1"}, "price-W3-0": {"znach": [{"id": "f582c7", "tekst": "Запис", "vuzol": "R1"}], "ts": 1798145157.7803, "vuzol": "R1"}, "price-W3-1": {"znach": [{"id": "d18708", "tekst": "Запис", "vuzol": "R1"}], "ts": 1798145158.2521, "vuzol": "R1"}, "price-W3-2": {"znach": [{"id": "46964d", "tekst": "Запис", "vuzol": "R1"}], "ts": 1798145158.7139, "vuzol": "R1"}, "readprice": {"znach": [{"id": "4f0171", "tekst": "Спільне", "vuzol": "R1"}], "ts": 1798145159.1749, "vuzol": "R1"}, "uncertain": {"znach": [{"id": "b1cebd", "tekst": "W=3 відмова, але дані", "vuzol": "R1"}], "ts": 1798145161.1609, "vuzol": "R1"}}, "rozirvano": [], "lich": {"записів": 11, "реплікацій прийнято": 0, "реплікацій загублено в розриві": 0}}, "R2": null, "R3": {"ok": true, "imya": "R3", "dani": {"price-W1-0": {"znach": [{"id": "368bca", "tekst": "Запис", "vuzol": "R1"}], "ts": 1798145155.8935, "vuzol": "R1"}, "price-W1-1": {"znach": [{"id": "e2125d", "tekst": "Запис", "vuzol": "R1"}], "ts": 1798145156.0604, "vuzol": "R1"}, "price-W1-2": {"znach": [{"id": "c98981", "tekst": "Запис", "vuzol": "R1"}], "ts": 1798145156.223, "vuzol": "R1"}, "price-W2-0": {"znach": [{"id": "cd8481", "tekst": "Запис", "vuzol": "R1"}], "ts": 1798145156.3844, "vuzol": "R1"}, "price-W2-1": {"znach": [{"id": "e7b5e9", "tekst": "Запис", "vuzol": "R1"}], "ts": 1798145156.8492, "vuzol": "R1"}, "price-W2-2": {"znach": [{"id": "67c6b5", "tekst": "Запис", "vuzol": "R1"}], "ts": 1798145157.3164, "vuzol": "R1"}, "price-W3-0": {"znach": [{"id": "f582c7", "tekst": "Запис", "vuzol": "R1"}], "ts": 1798145157.7803, "vuzol": "R1"}, "price-W3-1": {"znach": [{"id": "d18708", "tekst": "Запис", "vuzol": "R1"}], "ts": 1798145158.2521, "vuzol": "R1"}, "price-W3-2": {"znach": [{"id": "46964d", "tekst": "Запис", "vuzol": "R1"}], "ts": 1798145158.7139, "vuzol": "R1"}, "readprice": {"znach": [{"id": "4f0171", "tekst": "Спільне", "vuzol": "R1"}], "ts": 1798145159.1749, "vuzol": "R1"}, "uncertain": {"znach": [{"id": "b1cebd", "tekst": "W=3 відмова, але дані", "vuzol": "R1"}], "ts": 1798145161.1609, "vuzol": "R1"}}, "rozirvano": [], "lich": {"записів": 0, "реплікацій прийнято": 11, "реплікацій загублено в розриві": 0}}}
+

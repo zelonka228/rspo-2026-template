@@ -1,0 +1,16 @@
+python kliyent_kv.py dodaty zamiry "Початковий: 3.2 с" --do R1 --port-baza 51751 --json
+RESULT {"response": {"ok": true, "versiya": {"znach": [{"id": "8968e1", "tekst": "Початковий: 3.2 с", "vuzol": "R1"}], "ts": 1798145139.109, "vuzol": "R1"}}, "ms": 6.883099999868136}
+✔ R1, W=1, за 7 мс → 1 зап.: Початковий: 3.2 с [R1]
+
+python kliyent_kv.py chytaty zamiry --z R3 --port-baza 51751 --json
+RESULT {"response": {"ok": true, "versiya": null, "vid": ["R3"]}, "ms": 6.3135000000329455}
+R3, R=1, за 6 мс → — (ключа немає)
+
+python kliyent_kv.py chytaty zamiry --z R3 --port-baza 51751 --json
+RESULT {"response": {"ok": true, "versiya": {"znach": [{"id": "8968e1", "tekst": "Початковий: 3.2 с", "vuzol": "R1"}], "ts": 1798145139.109, "vuzol": "R1"}, "vid": ["R3"]}, "ms": 6.4226000004055095}
+R3, R=1, за 6 мс → 1 зап.: Початковий: 3.2 с [R1]
+
+python kliyent_kv.py vikno --do R1 --z R3 --raz 10 --port-baza 51751 --json
+RESULT {"samples_ms": [327.9056000001219, 304.739399999562, 303.67090000072494, 303.3040999998775, 305.82159999994474, 303.88480000056006, 305.21219999991445, 305.3465999992113, 324.7705000003407, 313.7125000002925], "median_ms": 305.2793999995629, "min_ms": 303.3040999998775, "max_ms": 327.9056000001219}
+вікно R1 → R3, 10 разів: медіана 305 мс · мін 303 · макс 328
+

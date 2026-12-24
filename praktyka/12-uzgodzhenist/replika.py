@@ -50,6 +50,8 @@ class Replika:
         self.zsuv = zsuv if args.zsuv is None else args.zsuv
         self.zatrymka = args.zatrymka_ms / 1000
         self.susidy = {i: v[0] for i, v in REPLIKY.items() if i != self.imya}
+        self.merge = zlyttia.lww if args.lww else zlyttia.obyednaty
+        self.naivne_vydalennia = args.naivne_vydalennia
         self.dani = {}                       # ключ → {"znach", "ts", "vuzol"}
         self.rozirvano = set()               # з ким зараз немає зв'язку
         self.zamok = threading.Lock()
@@ -70,7 +72,16 @@ class Replika:
                 spysok = list(stara["znach"]) if stara and isinstance(stara["znach"], list) else []
                 spysok.append({"id": uuid.uuid4().hex[:6], "tekst": znach, "vuzol": self.imya})
                 znach = spysok
+            removed = set(stara.get("vydaleni", [])) if stara and isinstance(stara["znach"],list) else set()
+            if dia == "vydalyty":
+                spysok = list(stara["znach"]) if stara and isinstance(stara["znach"], list) else []
+                if not self.naivne_vydalennia:
+                    removed.add(znach)
+                spysok = [e for e in spysok if e["id"] != znach]
+                znach = spysok
             versiya = {"znach": znach, "ts": round(self.chas(), 4), "vuzol": self.imya}
+            if isinstance(znach,list) and removed:
+                versiya["vydaleni"] = sorted(removed)
             self.dani[kliuch] = versiya
             self.lich["записів"] += 1
             return versiya
@@ -78,7 +89,7 @@ class Replika:
     def zlyty(self, kliuch, chuzha):
         with self.zamok:
             mia = self.dani.get(kliuch)
-            rez = zlyttia.obyednaty(mia, chuzha)
+            rez = self.merge(mia, chuzha)
             self.dani[kliuch] = rez
             self.lich["реплікацій прийнято"] += 1
             return mia != rez
@@ -132,7 +143,7 @@ class Replika:
     # ------------------------------------------------------------ запити
     def obrobyty(self, z):
         dia = z.get("dia")
-        if dia in ("zapysaty", "dodaty"):
+        if dia in ("zapysaty", "dodaty", "vydalyty"):
             W = int(z.get("W", 1))
             dostupnyh = 1 + sum(1 for i in self.susidy if i not in self.rozirvano)
             if W > dostupnyh:
@@ -158,7 +169,7 @@ class Replika:
                     break
                 try:
                     v = zapyt(self.susidy[imya], {"dia": "chytaty", "kliuch": z["kliuch"]}, taimaut=2)
-                    rez = zlyttia.obyednaty(rez, v.get("versiya"))
+                    rez = self.merge(rez, v.get("versiya"))
                     vid.append(imya)
                 except OSError:
                     pass
@@ -206,7 +217,14 @@ def main():
     p.add_argument("--zatrymka-ms", type=float, default=300,
                    help="скільки летить реплікація до сусіда, мс")
     p.add_argument("--zsuv", type=float, default=None, help="зсув годинника цієї репліки, с")
+    p.add_argument("--lww",action="store_true",help="наївне злиття для контрольних дослідів")
+    p.add_argument("--naivne-vydalennia",action="store_true",help="контроль: видалення без tombstone")
+    p.add_argument("--port-baza",type=int,default=50051)
     args = p.parse_args()
+    if not 1024<=args.port_baza<=65533:
+        p.error("некоректний базовий порт")
+    for i,(name,(_,shift)) in enumerate(REPLIKY.items()):
+        REPLIKY[name]=(args.port_baza+i,shift)
 
     r = Replika(args)
     s = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
@@ -215,7 +233,7 @@ def main():
     s.listen(64)
     s.settimeout(0.5)
     r.druk(f"слухаю {HOST}:{r.port} · реплікація +{args.zatrymka_ms:g} мс · годинник {r.zsuv:+.1f} с · "
-           f"злиття: {zlyttia.obyednaty.__doc__.strip().splitlines()[0]}")
+           f"злиття: {r.merge.__doc__.strip().splitlines()[0]}")
     try:
         while True:
             try:

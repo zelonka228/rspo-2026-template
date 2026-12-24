@@ -1,0 +1,945 @@
+{
+  "pids": {
+    "R1": 9392,
+    "R2": 4872,
+    "R3": 26560
+  },
+  "delay_ms": 300,
+  "lww": false,
+  "skew_R3": null,
+  "naive_delete": false,
+  "events": [
+    {
+      "via": "cli",
+      "args": [
+        "dodaty",
+        "price-W1-0",
+        "Запис",
+        "--do",
+        "R1",
+        "--W",
+        "1"
+      ],
+      "start_s": 0.3768547000008766,
+      "result": {
+        "response": {
+          "ok": true,
+          "versiya": {
+            "znach": [
+              {
+                "id": "368bca",
+                "tekst": "Запис",
+                "vuzol": "R1"
+              }
+            ],
+            "ts": 1798145155.8935,
+            "vuzol": "R1"
+          }
+        },
+        "ms": 7.12649999968562
+      }
+    },
+    {
+      "via": "cli",
+      "args": [
+        "dodaty",
+        "price-W1-1",
+        "Запис",
+        "--do",
+        "R1",
+        "--W",
+        "1"
+      ],
+      "start_s": 0.5481689000007464,
+      "result": {
+        "response": {
+          "ok": true,
+          "versiya": {
+            "znach": [
+              {
+                "id": "e2125d",
+                "tekst": "Запис",
+                "vuzol": "R1"
+              }
+            ],
+            "ts": 1798145156.0604,
+            "vuzol": "R1"
+          }
+        },
+        "ms": 7.373399999778485
+      }
+    },
+    {
+      "via": "cli",
+      "args": [
+        "dodaty",
+        "price-W1-2",
+        "Запис",
+        "--do",
+        "R1",
+        "--W",
+        "1"
+      ],
+      "start_s": 0.716280600000573,
+      "result": {
+        "response": {
+          "ok": true,
+          "versiya": {
+            "znach": [
+              {
+                "id": "c98981",
+                "tekst": "Запис",
+                "vuzol": "R1"
+              }
+            ],
+            "ts": 1798145156.223,
+            "vuzol": "R1"
+          }
+        },
+        "ms": 6.963400000131514
+      }
+    },
+    {
+      "via": "cli",
+      "args": [
+        "dodaty",
+        "price-W2-0",
+        "Запис",
+        "--do",
+        "R1",
+        "--W",
+        "2"
+      ],
+      "start_s": 0.8785794000004898,
+      "result": {
+        "response": {
+          "ok": true,
+          "versiya": {
+            "znach": [
+              {
+                "id": "cd8481",
+                "tekst": "Запис",
+                "vuzol": "R1"
+              }
+            ],
+            "ts": 1798145156.3844,
+            "vuzol": "R1"
+          }
+        },
+        "ms": 308.62940000042727
+      }
+    },
+    {
+      "via": "cli",
+      "args": [
+        "dodaty",
+        "price-W2-1",
+        "Запис",
+        "--do",
+        "R1",
+        "--W",
+        "2"
+      ],
+      "start_s": 1.3420449000004737,
+      "result": {
+        "response": {
+          "ok": true,
+          "versiya": {
+            "znach": [
+              {
+                "id": "e7b5e9",
+                "tekst": "Запис",
+                "vuzol": "R1"
+              }
+            ],
+            "ts": 1798145156.8492,
+            "vuzol": "R1"
+          }
+        },
+        "ms": 308.63159999989875
+      }
+    },
+    {
+      "via": "cli",
+      "args": [
+        "dodaty",
+        "price-W2-2",
+        "Запис",
+        "--do",
+        "R1",
+        "--W",
+        "2"
+      ],
+      "start_s": 1.8053988000001482,
+      "result": {
+        "response": {
+          "ok": true,
+          "versiya": {
+            "znach": [
+              {
+                "id": "67c6b5",
+                "tekst": "Запис",
+                "vuzol": "R1"
+              }
+            ],
+            "ts": 1798145157.3164,
+            "vuzol": "R1"
+          }
+        },
+        "ms": 309.3457999993916
+      }
+    },
+    {
+      "via": "cli",
+      "args": [
+        "dodaty",
+        "price-W3-0",
+        "Запис",
+        "--do",
+        "R1",
+        "--W",
+        "3"
+      ],
+      "start_s": 2.2732033000002048,
+      "result": {
+        "response": {
+          "ok": true,
+          "versiya": {
+            "znach": [
+              {
+                "id": "f582c7",
+                "tekst": "Запис",
+                "vuzol": "R1"
+              }
+            ],
+            "ts": 1798145157.7803,
+            "vuzol": "R1"
+          }
+        },
+        "ms": 308.64670000028127
+      }
+    },
+    {
+      "via": "cli",
+      "args": [
+        "dodaty",
+        "price-W3-1",
+        "Запис",
+        "--do",
+        "R1",
+        "--W",
+        "3"
+      ],
+      "start_s": 2.7382971000006364,
+      "result": {
+        "response": {
+          "ok": true,
+          "versiya": {
+            "znach": [
+              {
+                "id": "d18708",
+                "tekst": "Запис",
+                "vuzol": "R1"
+              }
+            ],
+            "ts": 1798145158.2521,
+            "vuzol": "R1"
+          }
+        },
+        "ms": 309.13500000042404
+      }
+    },
+    {
+      "via": "cli",
+      "args": [
+        "dodaty",
+        "price-W3-2",
+        "Запис",
+        "--do",
+        "R1",
+        "--W",
+        "3"
+      ],
+      "start_s": 3.209104500000649,
+      "result": {
+        "response": {
+          "ok": true,
+          "versiya": {
+            "znach": [
+              {
+                "id": "46964d",
+                "tekst": "Запис",
+                "vuzol": "R1"
+              }
+            ],
+            "ts": 1798145158.7139,
+            "vuzol": "R1"
+          }
+        },
+        "ms": 309.1687999994974
+      }
+    },
+    {
+      "via": "cli",
+      "args": [
+        "dodaty",
+        "readprice",
+        "Спільне",
+        "--do",
+        "R1"
+      ],
+      "start_s": 3.6707440000000133,
+      "result": {
+        "response": {
+          "ok": true,
+          "versiya": {
+            "znach": [
+              {
+                "id": "4f0171",
+                "tekst": "Спільне",
+                "vuzol": "R1"
+              }
+            ],
+            "ts": 1798145159.1749,
+            "vuzol": "R1"
+          }
+        },
+        "ms": 7.020699999884528
+      }
+    },
+    {
+      "via": "cli",
+      "args": [
+        "chytaty",
+        "readprice",
+        "--z",
+        "R1",
+        "--R",
+        "1"
+      ],
+      "start_s": 4.144481100000121,
+      "result": {
+        "response": {
+          "ok": true,
+          "versiya": {
+            "znach": [
+              {
+                "id": "4f0171",
+                "tekst": "Спільне",
+                "vuzol": "R1"
+              }
+            ],
+            "ts": 1798145159.1749,
+            "vuzol": "R1"
+          },
+          "vid": [
+            "R1"
+          ]
+        },
+        "ms": 6.043200000021898
+      }
+    },
+    {
+      "via": "cli",
+      "args": [
+        "chytaty",
+        "readprice",
+        "--z",
+        "R1",
+        "--R",
+        "1"
+      ],
+      "start_s": 4.303978900000402,
+      "result": {
+        "response": {
+          "ok": true,
+          "versiya": {
+            "znach": [
+              {
+                "id": "4f0171",
+                "tekst": "Спільне",
+                "vuzol": "R1"
+              }
+            ],
+            "ts": 1798145159.1749,
+            "vuzol": "R1"
+          },
+          "vid": [
+            "R1"
+          ]
+        },
+        "ms": 6.275100000493694
+      }
+    },
+    {
+      "via": "cli",
+      "args": [
+        "chytaty",
+        "readprice",
+        "--z",
+        "R1",
+        "--R",
+        "1"
+      ],
+      "start_s": 4.461725100000876,
+      "result": {
+        "response": {
+          "ok": true,
+          "versiya": {
+            "znach": [
+              {
+                "id": "4f0171",
+                "tekst": "Спільне",
+                "vuzol": "R1"
+              }
+            ],
+            "ts": 1798145159.1749,
+            "vuzol": "R1"
+          },
+          "vid": [
+            "R1"
+          ]
+        },
+        "ms": 6.6948000003321795
+      }
+    },
+    {
+      "via": "cli",
+      "args": [
+        "chytaty",
+        "readprice",
+        "--z",
+        "R1",
+        "--R",
+        "2"
+      ],
+      "start_s": 4.622680200000104,
+      "result": {
+        "response": {
+          "ok": true,
+          "versiya": {
+            "znach": [
+              {
+                "id": "4f0171",
+                "tekst": "Спільне",
+                "vuzol": "R1"
+              }
+            ],
+            "ts": 1798145159.1749,
+            "vuzol": "R1"
+          },
+          "vid": [
+            "R1",
+            "R2"
+          ]
+        },
+        "ms": 7.797900000696245
+      }
+    },
+    {
+      "via": "cli",
+      "args": [
+        "chytaty",
+        "readprice",
+        "--z",
+        "R1",
+        "--R",
+        "2"
+      ],
+      "start_s": 4.794153100000585,
+      "result": {
+        "response": {
+          "ok": true,
+          "versiya": {
+            "znach": [
+              {
+                "id": "4f0171",
+                "tekst": "Спільне",
+                "vuzol": "R1"
+              }
+            ],
+            "ts": 1798145159.1749,
+            "vuzol": "R1"
+          },
+          "vid": [
+            "R1",
+            "R2"
+          ]
+        },
+        "ms": 8.216100000026927
+      }
+    },
+    {
+      "via": "cli",
+      "args": [
+        "chytaty",
+        "readprice",
+        "--z",
+        "R1",
+        "--R",
+        "2"
+      ],
+      "start_s": 4.960714300000291,
+      "result": {
+        "response": {
+          "ok": true,
+          "versiya": {
+            "znach": [
+              {
+                "id": "4f0171",
+                "tekst": "Спільне",
+                "vuzol": "R1"
+              }
+            ],
+            "ts": 1798145159.1749,
+            "vuzol": "R1"
+          },
+          "vid": [
+            "R1",
+            "R2"
+          ]
+        },
+        "ms": 7.559200000287092
+      }
+    },
+    {
+      "via": "cli",
+      "args": [
+        "chytaty",
+        "readprice",
+        "--z",
+        "R1",
+        "--R",
+        "3"
+      ],
+      "start_s": 5.131489500000498,
+      "result": {
+        "response": {
+          "ok": true,
+          "versiya": {
+            "znach": [
+              {
+                "id": "4f0171",
+                "tekst": "Спільне",
+                "vuzol": "R1"
+              }
+            ],
+            "ts": 1798145159.1749,
+            "vuzol": "R1"
+          },
+          "vid": [
+            "R1",
+            "R2",
+            "R3"
+          ]
+        },
+        "ms": 9.021799999572977
+      }
+    },
+    {
+      "via": "cli",
+      "args": [
+        "chytaty",
+        "readprice",
+        "--z",
+        "R1",
+        "--R",
+        "3"
+      ],
+      "start_s": 5.305002900000545,
+      "result": {
+        "response": {
+          "ok": true,
+          "versiya": {
+            "znach": [
+              {
+                "id": "4f0171",
+                "tekst": "Спільне",
+                "vuzol": "R1"
+              }
+            ],
+            "ts": 1798145159.1749,
+            "vuzol": "R1"
+          },
+          "vid": [
+            "R1",
+            "R2",
+            "R3"
+          ]
+        },
+        "ms": 9.346199999527016
+      }
+    },
+    {
+      "via": "cli",
+      "args": [
+        "chytaty",
+        "readprice",
+        "--z",
+        "R1",
+        "--R",
+        "3"
+      ],
+      "start_s": 5.474703700000646,
+      "result": {
+        "response": {
+          "ok": true,
+          "versiya": {
+            "znach": [
+              {
+                "id": "4f0171",
+                "tekst": "Спільне",
+                "vuzol": "R1"
+              }
+            ],
+            "ts": 1798145159.1749,
+            "vuzol": "R1"
+          },
+          "vid": [
+            "R1",
+            "R2",
+            "R3"
+          ]
+        },
+        "ms": 9.514399999716261
+      }
+    },
+    {
+      "via": "process",
+      "event": "terminate",
+      "node": "R2",
+      "pid": 4872,
+      "t_s": 5.645772400000169,
+      "code": 1
+    },
+    {
+      "via": "cli",
+      "args": [
+        "dodaty",
+        "uncertain",
+        "W=3 відмова, але дані",
+        "--do",
+        "R1",
+        "--W",
+        "3"
+      ],
+      "start_s": 5.645783800000572,
+      "result": {
+        "response": {
+          "ok": false,
+          "chomu": "кворуму немає: підтвердили 1 з 2 — але запис уже лежить на R1"
+        },
+        "ms": 2815.4367999995884
+      }
+    },
+    {
+      "via": "cli",
+      "args": [
+        "chytaty",
+        "uncertain",
+        "--z",
+        "R1",
+        "--R",
+        "1"
+      ],
+      "start_s": 8.622465100000227,
+      "result": {
+        "response": {
+          "ok": true,
+          "versiya": {
+            "znach": [
+              {
+                "id": "b1cebd",
+                "tekst": "W=3 відмова, але дані",
+                "vuzol": "R1"
+              }
+            ],
+            "ts": 1798145161.1609,
+            "vuzol": "R1"
+          },
+          "vid": [
+            "R1"
+          ]
+        },
+        "ms": 30.343700000230456
+      }
+    },
+    {
+      "via": "cli",
+      "args": [
+        "stan"
+      ],
+      "start_s": 8.813630400000875,
+      "result": {
+        "R1": {
+          "ok": true,
+          "imya": "R1",
+          "dani": {
+            "price-W1-0": {
+              "znach": [
+                {
+                  "id": "368bca",
+                  "tekst": "Запис",
+                  "vuzol": "R1"
+                }
+              ],
+              "ts": 1798145155.8935,
+              "vuzol": "R1"
+            },
+            "price-W1-1": {
+              "znach": [
+                {
+                  "id": "e2125d",
+                  "tekst": "Запис",
+                  "vuzol": "R1"
+                }
+              ],
+              "ts": 1798145156.0604,
+              "vuzol": "R1"
+            },
+            "price-W1-2": {
+              "znach": [
+                {
+                  "id": "c98981",
+                  "tekst": "Запис",
+                  "vuzol": "R1"
+                }
+              ],
+              "ts": 1798145156.223,
+              "vuzol": "R1"
+            },
+            "price-W2-0": {
+              "znach": [
+                {
+                  "id": "cd8481",
+                  "tekst": "Запис",
+                  "vuzol": "R1"
+                }
+              ],
+              "ts": 1798145156.3844,
+              "vuzol": "R1"
+            },
+            "price-W2-1": {
+              "znach": [
+                {
+                  "id": "e7b5e9",
+                  "tekst": "Запис",
+                  "vuzol": "R1"
+                }
+              ],
+              "ts": 1798145156.8492,
+              "vuzol": "R1"
+            },
+            "price-W2-2": {
+              "znach": [
+                {
+                  "id": "67c6b5",
+                  "tekst": "Запис",
+                  "vuzol": "R1"
+                }
+              ],
+              "ts": 1798145157.3164,
+              "vuzol": "R1"
+            },
+            "price-W3-0": {
+              "znach": [
+                {
+                  "id": "f582c7",
+                  "tekst": "Запис",
+                  "vuzol": "R1"
+                }
+              ],
+              "ts": 1798145157.7803,
+              "vuzol": "R1"
+            },
+            "price-W3-1": {
+              "znach": [
+                {
+                  "id": "d18708",
+                  "tekst": "Запис",
+                  "vuzol": "R1"
+                }
+              ],
+              "ts": 1798145158.2521,
+              "vuzol": "R1"
+            },
+            "price-W3-2": {
+              "znach": [
+                {
+                  "id": "46964d",
+                  "tekst": "Запис",
+                  "vuzol": "R1"
+                }
+              ],
+              "ts": 1798145158.7139,
+              "vuzol": "R1"
+            },
+            "readprice": {
+              "znach": [
+                {
+                  "id": "4f0171",
+                  "tekst": "Спільне",
+                  "vuzol": "R1"
+                }
+              ],
+              "ts": 1798145159.1749,
+              "vuzol": "R1"
+            },
+            "uncertain": {
+              "znach": [
+                {
+                  "id": "b1cebd",
+                  "tekst": "W=3 відмова, але дані",
+                  "vuzol": "R1"
+                }
+              ],
+              "ts": 1798145161.1609,
+              "vuzol": "R1"
+            }
+          },
+          "rozirvano": [],
+          "lich": {
+            "записів": 11,
+            "реплікацій прийнято": 0,
+            "реплікацій загублено в розриві": 0
+          }
+        },
+        "R2": null,
+        "R3": {
+          "ok": true,
+          "imya": "R3",
+          "dani": {
+            "price-W1-0": {
+              "znach": [
+                {
+                  "id": "368bca",
+                  "tekst": "Запис",
+                  "vuzol": "R1"
+                }
+              ],
+              "ts": 1798145155.8935,
+              "vuzol": "R1"
+            },
+            "price-W1-1": {
+              "znach": [
+                {
+                  "id": "e2125d",
+                  "tekst": "Запис",
+                  "vuzol": "R1"
+                }
+              ],
+              "ts": 1798145156.0604,
+              "vuzol": "R1"
+            },
+            "price-W1-2": {
+              "znach": [
+                {
+                  "id": "c98981",
+                  "tekst": "Запис",
+                  "vuzol": "R1"
+                }
+              ],
+              "ts": 1798145156.223,
+              "vuzol": "R1"
+            },
+            "price-W2-0": {
+              "znach": [
+                {
+                  "id": "cd8481",
+                  "tekst": "Запис",
+                  "vuzol": "R1"
+                }
+              ],
+              "ts": 1798145156.3844,
+              "vuzol": "R1"
+            },
+            "price-W2-1": {
+              "znach": [
+                {
+                  "id": "e7b5e9",
+                  "tekst": "Запис",
+                  "vuzol": "R1"
+                }
+              ],
+              "ts": 1798145156.8492,
+              "vuzol": "R1"
+            },
+            "price-W2-2": {
+              "znach": [
+                {
+                  "id": "67c6b5",
+                  "tekst": "Запис",
+                  "vuzol": "R1"
+                }
+              ],
+              "ts": 1798145157.3164,
+              "vuzol": "R1"
+            },
+            "price-W3-0": {
+              "znach": [
+                {
+                  "id": "f582c7",
+                  "tekst": "Запис",
+                  "vuzol": "R1"
+                }
+              ],
+              "ts": 1798145157.7803,
+              "vuzol": "R1"
+            },
+            "price-W3-1": {
+              "znach": [
+                {
+                  "id": "d18708",
+                  "tekst": "Запис",
+                  "vuzol": "R1"
+                }
+              ],
+              "ts": 1798145158.2521,
+              "vuzol": "R1"
+            },
+            "price-W3-2": {
+              "znach": [
+                {
+                  "id": "46964d",
+                  "tekst": "Запис",
+                  "vuzol": "R1"
+                }
+              ],
+              "ts": 1798145158.7139,
+              "vuzol": "R1"
+            },
+            "readprice": {
+              "znach": [
+                {
+                  "id": "4f0171",
+                  "tekst": "Спільне",
+                  "vuzol": "R1"
+                }
+              ],
+              "ts": 1798145159.1749,
+              "vuzol": "R1"
+            },
+            "uncertain": {
+              "znach": [
+                {
+                  "id": "b1cebd",
+                  "tekst": "W=3 відмова, але дані",
+                  "vuzol": "R1"
+                }
+              ],
+              "ts": 1798145161.1609,
+              "vuzol": "R1"
+            }
+          },
+          "rozirvano": [],
+          "lich": {
+            "записів": 0,
+            "реплікацій прийнято": 11,
+            "реплікацій загублено в розриві": 0
+          }
+        }
+      }
+    }
+  ],
+  "clean": true
+}

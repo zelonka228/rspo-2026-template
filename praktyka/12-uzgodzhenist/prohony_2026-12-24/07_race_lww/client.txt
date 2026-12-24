@@ -1,0 +1,9 @@
+python kliyent_kv.py stan --port-baza 51751 --json
+R1
+   zamiry: 1 зап.: Запис R3 [R3]
+R2
+   zamiry: 1 зап.: Запис R3 [R3]
+R3
+   zamiry: 1 зап.: Запис R3 [R3]
+RESULT {"R1": {"ok": true, "imya": "R1", "dani": {"zamiry": {"znach": [{"id": "157b1a", "tekst": "Запис R3", "vuzol": "R3"}], "ts": 1798145171.1778, "vuzol": "R3"}}, "rozirvano": [], "lich": {"записів": 1, "реплікацій прийнято": 1, "реплікацій загублено в розриві": 0}}, "R2": {"ok": true, "imya": "R2", "dani": {"zamiry": {"znach": [{"id": "157b1a", "tekst": "Запис R3", "vuzol": "R3"}], "ts": 1798145171.1778, "vuzol": "R3"}}, "rozirvano": [], "lich": {"записів": 0, "реплікацій прийнято": 2, "реплікацій загублено в розриві": 0}}, "R3": {"ok": true, "imya": "R3", "dani": {"zamiry": {"znach": [{"id": "157b1a", "tekst": "Запис R3", "vuzol": "R3"}], "ts": 1798145171.1778, "vuzol": "R3"}}, "rozirvano": [], "lich": {"записів": 1, "реплікацій прийнято": 1, "реплікацій загублено в розриві": 0}}}
+
