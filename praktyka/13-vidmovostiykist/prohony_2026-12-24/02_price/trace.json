@@ -1,0 +1,451 @@
+{
+  "port": 51961,
+  "options": {},
+  "events": [
+    {
+      "event": "start",
+      "node": "U1",
+      "pid": 10884,
+      "args": [
+        "uchasnyk.py",
+        "--imya",
+        "U1",
+        "--port-baza",
+        "51961"
+      ],
+      "t_s": 0.012169399999947927
+    },
+    {
+      "event": "start",
+      "node": "U2",
+      "pid": 2320,
+      "args": [
+        "uchasnyk.py",
+        "--imya",
+        "U2",
+        "--port-baza",
+        "51961"
+      ],
+      "t_s": 0.3041302000001451
+    },
+    {
+      "event": "start",
+      "node": "U3",
+      "pid": 4716,
+      "args": [
+        "uchasnyk.py",
+        "--imya",
+        "U3",
+        "--port-baza",
+        "51961"
+      ],
+      "t_s": 0.5867722000002686
+    },
+    {
+      "event": "command",
+      "argv": [
+        "koordynator_2pc.py",
+        "--vpasty",
+        "pislia-holosuvannia",
+        "--port-baza",
+        "51961"
+      ],
+      "code": 1,
+      "file": "01_coord.txt",
+      "started_s": 0.8627456000003804,
+      "elapsed_s": 0.2633678999991389,
+      "tx": "T-763a1f2f6980"
+    },
+    {
+      "event": "rpc",
+      "node": "U1",
+      "request": {
+        "dia": "operatsiia",
+        "delta": -10
+      },
+      "response": {
+        "ok": false,
+        "chomu": "рахунок заблоковано транзакцією T-763a1f2f6980 уже 0.0 с"
+      },
+      "start_s": 1.126419999999598,
+      "elapsed_ms": 1.5926000005492824
+    },
+    {
+      "event": "rpc",
+      "node": "U1",
+      "request": {
+        "dia": "operatsiia",
+        "delta": -10
+      },
+      "response": {
+        "ok": false,
+        "chomu": "рахунок заблоковано транзакцією T-763a1f2f6980 уже 0.3 с"
+      },
+      "start_s": 1.376708800000415,
+      "elapsed_ms": 2.7353999994375044
+    },
+    {
+      "event": "rpc",
+      "node": "U1",
+      "request": {
+        "dia": "operatsiia",
+        "delta": -10
+      },
+      "response": {
+        "ok": false,
+        "chomu": "рахунок заблоковано транзакцією T-763a1f2f6980 уже 0.5 с"
+      },
+      "start_s": 1.6265561999998681,
+      "elapsed_ms": 1.449999999749707
+    },
+    {
+      "event": "rpc",
+      "node": "U1",
+      "request": {
+        "dia": "operatsiia",
+        "delta": -10
+      },
+      "response": {
+        "ok": false,
+        "chomu": "рахунок заблоковано транзакцією T-763a1f2f6980 уже 0.8 с"
+      },
+      "start_s": 1.8770659000001615,
+      "elapsed_ms": 1.423400000021502
+    },
+    {
+      "event": "rpc",
+      "node": "U1",
+      "request": {
+        "dia": "operatsiia",
+        "delta": -10
+      },
+      "response": {
+        "ok": false,
+        "chomu": "рахунок заблоковано транзакцією T-763a1f2f6980 уже 1.0 с"
+      },
+      "start_s": 2.126581499999702,
+      "elapsed_ms": 1.6695000003892346
+    },
+    {
+      "event": "rpc",
+      "node": "U1",
+      "request": {
+        "dia": "operatsiia",
+        "delta": -10
+      },
+      "response": {
+        "ok": false,
+        "chomu": "рахунок заблоковано транзакцією T-763a1f2f6980 уже 1.3 с"
+      },
+      "start_s": 2.376559399999678,
+      "elapsed_ms": 1.4528000001519104
+    },
+    {
+      "event": "rpc",
+      "node": "U1",
+      "request": {
+        "dia": "operatsiia",
+        "delta": -10
+      },
+      "response": {
+        "ok": false,
+        "chomu": "рахунок заблоковано транзакцією T-763a1f2f6980 уже 1.5 с"
+      },
+      "start_s": 2.626615000000129,
+      "elapsed_ms": 16.438300000118033
+    },
+    {
+      "event": "rpc",
+      "node": "U1",
+      "request": {
+        "dia": "operatsiia",
+        "delta": -10
+      },
+      "response": {
+        "ok": false,
+        "chomu": "рахунок заблоковано транзакцією T-763a1f2f6980 уже 1.8 с"
+      },
+      "start_s": 2.8768878999999288,
+      "elapsed_ms": 16.2121000003026
+    },
+    {
+      "event": "rpc",
+      "node": "U1",
+      "request": {
+        "dia": "operatsiia",
+        "delta": -10
+      },
+      "response": {
+        "ok": false,
+        "chomu": "рахунок заблоковано транзакцією T-763a1f2f6980 уже 2.0 с"
+      },
+      "start_s": 3.126945199999682,
+      "elapsed_ms": 1.9081000000369386
+    },
+    {
+      "event": "rpc",
+      "node": "U1",
+      "request": {
+        "dia": "operatsiia",
+        "delta": -10
+      },
+      "response": {
+        "ok": false,
+        "chomu": "рахунок заблоковано транзакцією T-763a1f2f6980 уже 2.3 с"
+      },
+      "start_s": 3.376641699999709,
+      "elapsed_ms": 1.4716000005137175
+    },
+    {
+      "event": "rpc",
+      "node": "U1",
+      "request": {
+        "dia": "operatsiia",
+        "delta": -10
+      },
+      "response": {
+        "ok": false,
+        "chomu": "рахунок заблоковано транзакцією T-763a1f2f6980 уже 2.5 с"
+      },
+      "start_s": 3.626711300000352,
+      "elapsed_ms": 1.6424999994342215
+    },
+    {
+      "event": "rpc",
+      "node": "U1",
+      "request": {
+        "dia": "operatsiia",
+        "delta": -10
+      },
+      "response": {
+        "ok": false,
+        "chomu": "рахунок заблоковано транзакцією T-763a1f2f6980 уже 2.8 с"
+      },
+      "start_s": 3.8768240999997943,
+      "elapsed_ms": 1.314000000093074
+    },
+    {
+      "event": "rpc",
+      "node": "U1",
+      "request": {
+        "dia": "operatsiia",
+        "delta": -10
+      },
+      "response": {
+        "ok": false,
+        "chomu": "рахунок заблоковано транзакцією T-763a1f2f6980 уже 3.0 с"
+      },
+      "start_s": 4.126532500000394,
+      "elapsed_ms": 1.3744999996561091
+    },
+    {
+      "event": "rpc",
+      "node": "U1",
+      "request": {
+        "dia": "operatsiia",
+        "delta": -10
+      },
+      "response": {
+        "ok": false,
+        "chomu": "рахунок заблоковано транзакцією T-763a1f2f6980 уже 3.3 с"
+      },
+      "start_s": 4.376615099999981,
+      "elapsed_ms": 1.9150999996782048
+    },
+    {
+      "event": "rpc",
+      "node": "U1",
+      "request": {
+        "dia": "operatsiia",
+        "delta": -10
+      },
+      "response": {
+        "ok": false,
+        "chomu": "рахунок заблоковано транзакцією T-763a1f2f6980 уже 3.5 с"
+      },
+      "start_s": 4.626881099999991,
+      "elapsed_ms": 1.5375000002677552
+    },
+    {
+      "event": "rpc",
+      "node": "U1",
+      "request": {
+        "dia": "operatsiia",
+        "delta": -10
+      },
+      "response": {
+        "ok": false,
+        "chomu": "рахунок заблоковано транзакцією T-763a1f2f6980 уже 3.8 с"
+      },
+      "start_s": 4.876572199999828,
+      "elapsed_ms": 1.4655000004495378
+    },
+    {
+      "event": "rpc",
+      "node": "U1",
+      "request": {
+        "dia": "operatsiia",
+        "delta": -10
+      },
+      "response": {
+        "ok": false,
+        "chomu": "рахунок заблоковано транзакцією T-763a1f2f6980 уже 4.0 с"
+      },
+      "start_s": 5.126885499999844,
+      "elapsed_ms": 1.4593000005334034
+    },
+    {
+      "event": "rpc",
+      "node": "U1",
+      "request": {
+        "dia": "operatsiia",
+        "delta": -10
+      },
+      "response": {
+        "ok": false,
+        "chomu": "рахунок заблоковано транзакцією T-763a1f2f6980 уже 4.3 с"
+      },
+      "start_s": 5.376818900000217,
+      "elapsed_ms": 1.358299999992596
+    },
+    {
+      "event": "rpc",
+      "node": "U1",
+      "request": {
+        "dia": "operatsiia",
+        "delta": -10
+      },
+      "response": {
+        "ok": false,
+        "chomu": "рахунок заблоковано транзакцією T-763a1f2f6980 уже 4.5 с"
+      },
+      "start_s": 5.626918199999636,
+      "elapsed_ms": 1.4588000003641355
+    },
+    {
+      "event": "rpc",
+      "node": "U1",
+      "request": {
+        "dia": "operatsiia",
+        "delta": -10
+      },
+      "response": {
+        "ok": false,
+        "chomu": "рахунок заблоковано транзакцією T-763a1f2f6980 уже 4.8 с"
+      },
+      "start_s": 5.876644300000407,
+      "elapsed_ms": 1.4075999997658073
+    },
+    {
+      "event": "command",
+      "argv": [
+        "kliyent_bank.py",
+        "stan",
+        "--json",
+        "--port-baza",
+        "51961"
+      ],
+      "code": 0,
+      "file": "02_client.txt",
+      "started_s": 6.126852000000326,
+      "elapsed_s": 0.16061219999937748,
+      "result": {
+        "states": {
+          "U1": {
+            "imya": "U1",
+            "zalyshok": 1000,
+            "gotovyi": {
+              "tx": "T-763a1f2f6980",
+              "delta": -200,
+              "sekund": 5.2,
+              "prepared_at": 1798145634.6381857
+            },
+            "rishennia": {}
+          },
+          "U2": {
+            "imya": "U2",
+            "zalyshok": 1000,
+            "gotovyi": {
+              "tx": "T-763a1f2f6980",
+              "delta": 150,
+              "sekund": 5.2,
+              "prepared_at": 1798145634.6447008
+            },
+            "rishennia": {}
+          },
+          "U3": {
+            "imya": "U3",
+            "zalyshok": 1000,
+            "gotovyi": {
+              "tx": "T-763a1f2f6980",
+              "delta": 50,
+              "sekund": 5.2,
+              "prepared_at": 1798145634.6497
+            },
+            "rishennia": {}
+          }
+        },
+        "total": 3000,
+        "locked": true
+      }
+    },
+    {
+      "event": "command",
+      "argv": [
+        "koordynator_2pc.py",
+        "--vidnovyty",
+        "--port-baza",
+        "51961"
+      ],
+      "code": 0,
+      "file": "03_coord.txt",
+      "started_s": 6.28752059999988,
+      "elapsed_s": 0.3016069000004791
+    },
+    {
+      "event": "command",
+      "argv": [
+        "kliyent_bank.py",
+        "stan",
+        "--json",
+        "--port-baza",
+        "51961"
+      ],
+      "code": 0,
+      "file": "04_client.txt",
+      "started_s": 6.589148099999875,
+      "elapsed_s": 0.16737220000050002,
+      "result": {
+        "states": {
+          "U1": {
+            "imya": "U1",
+            "zalyshok": 1000,
+            "gotovyi": null,
+            "rishennia": {
+              "T-763a1f2f6980": "skasovano"
+            }
+          },
+          "U2": {
+            "imya": "U2",
+            "zalyshok": 1000,
+            "gotovyi": null,
+            "rishennia": {
+              "T-763a1f2f6980": "skasovano"
+            }
+          },
+          "U3": {
+            "imya": "U3",
+            "zalyshok": 1000,
+            "gotovyi": null,
+            "rishennia": {
+              "T-763a1f2f6980": "skasovano"
+            }
+          }
+        },
+        "total": 3000,
+        "locked": false
+      }
+    }
+  ],
+  "clean": true
+}

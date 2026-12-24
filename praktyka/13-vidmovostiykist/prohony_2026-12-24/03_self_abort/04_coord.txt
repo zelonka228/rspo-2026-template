@@ -1,0 +1,7 @@
+python koordynator_2pc.py --vidnovyty --port-baza 51961
+T-4873712bd2b5: у журналі рішення «zafiksovano» → розсилаю всім ще раз
+     8 мс  → U1: zafiksuvaty · підтверджено
+    13 мс  → U2: zafiksuvaty · підтверджено
+    14 мс  → U3: zafiksuvaty · ВІДМОВА: суперечливе рішення або втрачено підготовлену зміну
+
+Код завершення: 2

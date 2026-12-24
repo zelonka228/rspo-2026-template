@@ -1,0 +1,7 @@
+python koordynator_2pc.py --vidnovyty --port-baza 51861
+T-da00bbe2427d: у журналі рішення «zafiksovano» → розсилаю всім ще раз
+     7 мс  → U1: zafiksuvaty · підтверджено
+    11 мс  → U2: zafiksuvaty · підтверджено
+    15 мс  → U3: zafiksuvaty · підтверджено
+
+Код завершення: 0

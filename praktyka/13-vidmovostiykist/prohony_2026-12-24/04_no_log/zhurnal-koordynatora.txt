@@ -1,0 +1,2 @@
+{"tx": "T-155ec4eb9378", "podiya": "pochatok", "delty": {"U1": -200, "U2": 150, "U3": 50}}
+{"tx": "T-155ec4eb9378", "podiya": "rishennia", "rishennia": "zafiksovano"}

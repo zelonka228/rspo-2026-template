@@ -1,0 +1,4 @@
+python koordynator_2pc.py --vidnovyty --port-baza 51861
+усі транзакції в журналі завершені
+
+Код завершення: 0

@@ -1,0 +1,2 @@
+{"tx": "T-peer-fence", "podiya": "gotovyi", "delta": -200, "chas": 1798145658.4172769}
+{"tx": "T-peer-fence", "podiya": "skasovano", "delta": -200, "chas": 1798145659.3365574}

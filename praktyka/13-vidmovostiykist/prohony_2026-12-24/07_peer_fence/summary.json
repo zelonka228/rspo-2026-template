@@ -1,0 +1,92 @@
+{
+  "case": "07_peer_fence",
+  "tx": "T-peer-fence",
+  "prepare": {
+    "event": "rpc",
+    "node": "U1",
+    "request": {
+      "dia": "pidhotuvatysia",
+      "tx": "T-peer-fence",
+      "delta": -200
+    },
+    "response": {
+      "holos": "tak"
+    },
+    "start_s": 0.8366051000002699,
+    "elapsed_ms": 5.010300000321877
+  },
+  "state": {
+    "states": {
+      "U1": {
+        "imya": "U1",
+        "zalyshok": 1000,
+        "gotovyi": null,
+        "rishennia": {
+          "T-peer-fence": "skasovano"
+        }
+      },
+      "U2": {
+        "imya": "U2",
+        "zalyshok": 1000,
+        "gotovyi": null,
+        "rishennia": {
+          "T-peer-fence": "skasovano"
+        }
+      },
+      "U3": {
+        "imya": "U3",
+        "zalyshok": 1000,
+        "gotovyi": null,
+        "rishennia": {}
+      }
+    },
+    "total": 3000,
+    "locked": false
+  },
+  "old_pid": 3312,
+  "new_pid": 20184,
+  "late_prepare": {
+    "event": "rpc",
+    "node": "U2",
+    "request": {
+      "dia": "pidhotuvatysia",
+      "tx": "T-peer-fence",
+      "delta": 150
+    },
+    "response": {
+      "holos": "ni",
+      "chomu": "вже відоме рішення"
+    },
+    "start_s": 2.2452455000002374,
+    "elapsed_ms": 1.4917999997123843
+  },
+  "final": {
+    "states": {
+      "U1": {
+        "imya": "U1",
+        "zalyshok": 1000,
+        "gotovyi": null,
+        "rishennia": {
+          "T-peer-fence": "skasovano"
+        }
+      },
+      "U2": {
+        "imya": "U2",
+        "zalyshok": 1000,
+        "gotovyi": null,
+        "rishennia": {
+          "T-peer-fence": "skasovano"
+        }
+      },
+      "U3": {
+        "imya": "U3",
+        "zalyshok": 1000,
+        "gotovyi": null,
+        "rishennia": {}
+      }
+    },
+    "total": 3000,
+    "locked": false
+  },
+  "clean": true
+}

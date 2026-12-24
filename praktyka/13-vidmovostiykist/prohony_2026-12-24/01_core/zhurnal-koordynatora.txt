@@ -1,0 +1,12 @@
+{"tx": "T-ac6b98f45892", "podiya": "pochatok", "delty": {"U1": -200, "U2": 150, "U3": 50}}
+{"tx": "T-ac6b98f45892", "podiya": "rishennia", "rishennia": "zafiksovano"}
+{"tx": "T-ac6b98f45892", "podiya": "kinets"}
+{"tx": "T-bd5dd81308e1", "podiya": "pochatok", "delty": {"U1": -5000, "U2": 3750, "U3": 1250}}
+{"tx": "T-bd5dd81308e1", "podiya": "rishennia", "rishennia": "skasovano"}
+{"tx": "T-bd5dd81308e1", "podiya": "kinets"}
+{"tx": "T-5436993f3b3c", "podiya": "pochatok", "delty": {"U1": -200, "U2": 150, "U3": 50}}
+{"tx": "T-5436993f3b3c", "podiya": "rishennia", "rishennia": "skasovano"}
+{"tx": "T-5436993f3b3c", "podiya": "kinets"}
+{"tx": "T-da00bbe2427d", "podiya": "pochatok", "delty": {"U1": -200, "U2": 150, "U3": 50}}
+{"tx": "T-da00bbe2427d", "podiya": "rishennia", "rishennia": "zafiksovano"}
+{"tx": "T-da00bbe2427d", "podiya": "kinets"}

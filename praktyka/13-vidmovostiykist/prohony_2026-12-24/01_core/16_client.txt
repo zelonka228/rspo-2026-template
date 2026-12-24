@@ -1,0 +1,8 @@
+python kliyent_bank.py stan --json --port-baza 51861
+U1:   600 грн · вільний
+U2:  1150 грн · 🔒 ГОТОВИЙ по T-da00bbe2427d (+150) уже 0.2 с — рахунок заблоковано
+U3:  1050 грн · 🔒 ГОТОВИЙ по T-da00bbe2427d (+50) уже 0.2 с — рахунок заблоковано
+RESULT {"states": {"U1": {"imya": "U1", "zalyshok": 600, "gotovyi": null, "rishennia": {"T-ac6b98f45892": "zafiksovano", "T-bd5dd81308e1": "skasovano", "T-5436993f3b3c": "skasovano", "T-da00bbe2427d": "zafiksovano"}}, "U2": {"imya": "U2", "zalyshok": 1150, "gotovyi": {"tx": "T-da00bbe2427d", "delta": 150, "sekund": 0.2, "prepared_at": 1798145697.0819557}, "rishennia": {"T-ac6b98f45892": "zafiksovano", "T-bd5dd81308e1": "skasovano", "T-5436993f3b3c": "skasovano"}}, "U3": {"imya": "U3", "zalyshok": 1050, "gotovyi": {"tx": "T-da00bbe2427d", "delta": 50, "sekund": 0.2, "prepared_at": 1798145697.0849562}, "rishennia": {"T-ac6b98f45892": "zafiksovano", "T-bd5dd81308e1": "skasovano", "T-5436993f3b3c": "skasovano"}}}, "total": 2800, "locked": true}
+разом: 2800 грн ⏳ має бути 3000: хтось іще чекає рішення
+
+Код завершення: 0

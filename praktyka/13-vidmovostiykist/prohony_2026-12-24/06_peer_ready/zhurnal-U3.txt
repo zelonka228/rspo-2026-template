@@ -1,0 +1,2 @@
+{"tx": "T-ae04d9d053a5", "podiya": "gotovyi", "delta": 50, "chas": 1798145653.112399}
+{"tx": "T-ae04d9d053a5", "podiya": "skasovano", "delta": 50, "chas": 1798145656.7731626}

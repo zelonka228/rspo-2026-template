@@ -1,0 +1,186 @@
+{
+  "port": 51961,
+  "options": {
+    "U1": [
+      "--rozpytuvaty-cherez",
+      "0.7"
+    ]
+  },
+  "events": [
+    {
+      "event": "start",
+      "node": "U1",
+      "pid": 19364,
+      "args": [
+        "uchasnyk.py",
+        "--imya",
+        "U1",
+        "--port-baza",
+        "51961",
+        "--rozpytuvaty-cherez",
+        "0.7"
+      ],
+      "t_s": 0.008660999999847263
+    },
+    {
+      "event": "start",
+      "node": "U2",
+      "pid": 3312,
+      "args": [
+        "uchasnyk.py",
+        "--imya",
+        "U2",
+        "--port-baza",
+        "51961"
+      ],
+      "t_s": 0.2792785999999978
+    },
+    {
+      "event": "start",
+      "node": "U3",
+      "pid": 15744,
+      "args": [
+        "uchasnyk.py",
+        "--imya",
+        "U3",
+        "--port-baza",
+        "51961"
+      ],
+      "t_s": 0.564680500000577
+    },
+    {
+      "event": "rpc",
+      "node": "U1",
+      "request": {
+        "dia": "pidhotuvatysia",
+        "tx": "T-peer-fence",
+        "delta": -200
+      },
+      "response": {
+        "holos": "tak"
+      },
+      "start_s": 0.8366051000002699,
+      "elapsed_ms": 5.010300000321877
+    },
+    {
+      "event": "command",
+      "argv": [
+        "kliyent_bank.py",
+        "stan",
+        "--json",
+        "--port-baza",
+        "51961"
+      ],
+      "code": 0,
+      "file": "01_client.txt",
+      "started_s": 1.7991394000000582,
+      "elapsed_s": 0.15860200000042823,
+      "result": {
+        "states": {
+          "U1": {
+            "imya": "U1",
+            "zalyshok": 1000,
+            "gotovyi": null,
+            "rishennia": {
+              "T-peer-fence": "skasovano"
+            }
+          },
+          "U2": {
+            "imya": "U2",
+            "zalyshok": 1000,
+            "gotovyi": null,
+            "rishennia": {
+              "T-peer-fence": "skasovano"
+            }
+          },
+          "U3": {
+            "imya": "U3",
+            "zalyshok": 1000,
+            "gotovyi": null,
+            "rishennia": {}
+          }
+        },
+        "total": 3000,
+        "locked": false
+      }
+    },
+    {
+      "event": "terminate",
+      "node": "U2",
+      "pid": 3312,
+      "code": 1,
+      "t_s": 1.9612453999998252
+    },
+    {
+      "event": "start",
+      "node": "U2",
+      "pid": 20184,
+      "args": [
+        "uchasnyk.py",
+        "--imya",
+        "U2",
+        "--port-baza",
+        "51961"
+      ],
+      "t_s": 1.9670651000005819
+    },
+    {
+      "event": "rpc",
+      "node": "U2",
+      "request": {
+        "dia": "pidhotuvatysia",
+        "tx": "T-peer-fence",
+        "delta": 150
+      },
+      "response": {
+        "holos": "ni",
+        "chomu": "вже відоме рішення"
+      },
+      "start_s": 2.2452455000002374,
+      "elapsed_ms": 1.4917999997123843
+    },
+    {
+      "event": "command",
+      "argv": [
+        "kliyent_bank.py",
+        "stan",
+        "--json",
+        "--port-baza",
+        "51961"
+      ],
+      "code": 0,
+      "file": "02_client.txt",
+      "started_s": 2.2467484999997396,
+      "elapsed_s": 0.15298600000005536,
+      "result": {
+        "states": {
+          "U1": {
+            "imya": "U1",
+            "zalyshok": 1000,
+            "gotovyi": null,
+            "rishennia": {
+              "T-peer-fence": "skasovano"
+            }
+          },
+          "U2": {
+            "imya": "U2",
+            "zalyshok": 1000,
+            "gotovyi": null,
+            "rishennia": {
+              "T-peer-fence": "skasovano"
+            }
+          },
+          "U3": {
+            "imya": "U3",
+            "zalyshok": 1000,
+            "gotovyi": null,
+            "rishennia": {}
+          }
+        },
+        "total": 3000,
+        "locked": false
+      }
+    }
+  ],
+  "clean": true
+}

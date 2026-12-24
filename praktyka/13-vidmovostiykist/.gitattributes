@@ -1,0 +1,3 @@
+*.py -text
+zvit.md -text
+prohony_2026-12-24/** -text

@@ -1,0 +1,10 @@
+python koordynator_2pc.py --vpasty pislia-pershoho-rishennia --port-baza 51961
+     0 мс  транзакція T-155ec4eb9378: U1 -200, U2 +150, U3 +50
+    15 мс  ← U1: tak
+    17 мс  ← U2: tak
+    21 мс  ← U3: tak
+    24 мс  рішення: ФІКСУЄМО (записано в журнал)
+    29 мс  → U1: zafiksuvaty · підтверджено
+    29 мс  💥 координатор падає: рішення почув лише U1
+
+Код завершення: 1

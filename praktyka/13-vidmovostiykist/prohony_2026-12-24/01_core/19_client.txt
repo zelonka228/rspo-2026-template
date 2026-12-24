@@ -1,0 +1,8 @@
+python kliyent_bank.py stan --json --port-baza 51861
+U1:   600 грн · вільний
+U2:  1300 грн · вільний
+U3:  1100 грн · вільний
+RESULT {"states": {"U1": {"imya": "U1", "zalyshok": 600, "gotovyi": null, "rishennia": {"T-ac6b98f45892": "zafiksovano", "T-bd5dd81308e1": "skasovano", "T-5436993f3b3c": "skasovano", "T-da00bbe2427d": "zafiksovano"}}, "U2": {"imya": "U2", "zalyshok": 1300, "gotovyi": null, "rishennia": {"T-ac6b98f45892": "zafiksovano", "T-bd5dd81308e1": "skasovano", "T-5436993f3b3c": "skasovano", "T-da00bbe2427d": "zafiksovano"}}, "U3": {"imya": "U3", "zalyshok": 1100, "gotovyi": null, "rishennia": {"T-ac6b98f45892": "zafiksovano", "T-bd5dd81308e1": "skasovano", "T-5436993f3b3c": "skasovano", "T-da00bbe2427d": "zafiksovano"}}}, "total": 3000, "locked": false}
+разом: 3000 грн ✔ гроші ніде не з'явились і не зникли
+
+Код завершення: 0

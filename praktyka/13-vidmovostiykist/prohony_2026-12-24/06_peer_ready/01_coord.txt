@@ -1,0 +1,8 @@
+python koordynator_2pc.py --vpasty pislia-holosuvannia --port-baza 51961
+     0 мс  транзакція T-ae04d9d053a5: U1 -200, U2 +150, U3 +50
+    14 мс  ← U1: tak
+    19 мс  ← U2: tak
+    23 мс  ← U3: tak
+    23 мс  💥 координатор падає: голоси зібрано, рішення ніхто не почув
+
+Код завершення: 1

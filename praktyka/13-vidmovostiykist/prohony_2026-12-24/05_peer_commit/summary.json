@@ -1,0 +1,151 @@
+{
+  "case": "05_peer_commit",
+  "tx": "T-724f7358211b",
+  "partial": {
+    "states": {
+      "U1": {
+        "imya": "U1",
+        "zalyshok": 800,
+        "gotovyi": null,
+        "rishennia": {
+          "T-724f7358211b": "zafiksovano"
+        }
+      },
+      "U2": {
+        "imya": "U2",
+        "zalyshok": 1000,
+        "gotovyi": {
+          "tx": "T-724f7358211b",
+          "delta": 150,
+          "sekund": 0.2,
+          "prepared_at": 1798145649.8521013
+        },
+        "rishennia": {}
+      },
+      "U3": {
+        "imya": "U3",
+        "zalyshok": 1000,
+        "gotovyi": {
+          "tx": "T-724f7358211b",
+          "delta": 50,
+          "sekund": 0.2,
+          "prepared_at": 1798145649.8574271
+        },
+        "rishennia": {}
+      }
+    },
+    "total": 2800,
+    "locked": true
+  },
+  "knowledge": {
+    "tx": "T-724f7358211b",
+    "knowledge": {
+      "U1": {
+        "text": "знає рішення: zafiksovano",
+        "state": {
+          "imya": "U1",
+          "zalyshok": 800,
+          "gotovyi": null,
+          "rishennia": {
+            "T-724f7358211b": "zafiksovano"
+          }
+        }
+      },
+      "U2": {
+        "text": "проголосував «так», рішення не знає",
+        "state": {
+          "imya": "U2",
+          "zalyshok": 1000,
+          "gotovyi": {
+            "tx": "T-724f7358211b",
+            "delta": 150,
+            "sekund": 0.4,
+            "prepared_at": 1798145649.8521013
+          },
+          "rishennia": {}
+        }
+      },
+      "U3": {
+        "text": "проголосував «так», рішення не знає",
+        "state": {
+          "imya": "U3",
+          "zalyshok": 1000,
+          "gotovyi": {
+            "tx": "T-724f7358211b",
+            "delta": 50,
+            "sekund": 0.4,
+            "prepared_at": 1798145649.8574271
+          },
+          "rishennia": {}
+        }
+      }
+    }
+  },
+  "without_coordinator": {
+    "states": {
+      "U1": {
+        "imya": "U1",
+        "zalyshok": 800,
+        "gotovyi": null,
+        "rishennia": {
+          "T-724f7358211b": "zafiksovano"
+        }
+      },
+      "U2": {
+        "imya": "U2",
+        "zalyshok": 1150,
+        "gotovyi": null,
+        "rishennia": {
+          "T-724f7358211b": "zafiksovano"
+        }
+      },
+      "U3": {
+        "imya": "U3",
+        "zalyshok": 1050,
+        "gotovyi": null,
+        "rishennia": {
+          "T-724f7358211b": "zafiksovano"
+        }
+      }
+    },
+    "total": 3000,
+    "locked": false
+  },
+  "holds": {
+    "U1": {
+      "prepared": 1798145649.845047,
+      "decision": 1798145649.8657303,
+      "duration_s": 0.02068328857421875,
+      "state": "zafiksovano"
+    },
+    "U2": {
+      "prepared": 1798145649.8521013,
+      "decision": 1798145651.2941175,
+      "duration_s": 1.4420161247253418,
+      "state": "zafiksovano"
+    },
+    "U3": {
+      "prepared": 1798145649.8574271,
+      "decision": 1798145651.176789,
+      "duration_s": 1.319361925125122,
+      "state": "zafiksovano"
+    }
+  },
+  "coordinator_journal": [
+    {
+      "tx": "T-724f7358211b",
+      "podiya": "pochatok",
+      "delty": {
+        "U1": -200,
+        "U2": 150,
+        "U3": 50
+      }
+    },
+    {
+      "tx": "T-724f7358211b",
+      "podiya": "rishennia",
+      "rishennia": "zafiksovano"
+    }
+  ],
+  "clean": true
+}

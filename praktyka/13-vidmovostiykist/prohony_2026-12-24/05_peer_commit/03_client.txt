@@ -1,0 +1,7 @@
+python kliyent_bank.py rozpytaty T-724f7358211b --json --port-baza 51961
+U1: знає рішення: zafiksovano
+U2: проголосував «так», рішення не знає
+U3: проголосував «так», рішення не знає
+RESULT {"tx": "T-724f7358211b", "knowledge": {"U1": {"text": "знає рішення: zafiksovano", "state": {"imya": "U1", "zalyshok": 800, "gotovyi": null, "rishennia": {"T-724f7358211b": "zafiksovano"}}}, "U2": {"text": "проголосував «так», рішення не знає", "state": {"imya": "U2", "zalyshok": 1000, "gotovyi": {"tx": "T-724f7358211b", "delta": 150, "sekund": 0.4, "prepared_at": 1798145649.8521013}, "rishennia": {}}}, "U3": {"text": "проголосував «так», рішення не знає", "state": {"imya": "U3", "zalyshok": 1000, "gotovyi": {"tx": "T-724f7358211b", "delta": 50, "sekund": 0.4, "prepared_at": 1798145649.8574271}, "rishennia": {}}}}}
+
+Код завершення: 0

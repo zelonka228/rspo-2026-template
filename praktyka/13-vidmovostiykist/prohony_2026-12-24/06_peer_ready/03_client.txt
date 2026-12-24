@@ -1,0 +1,7 @@
+python kliyent_bank.py rozpytaty T-ae04d9d053a5 --json --port-baza 51961
+U1: проголосував «так», рішення не знає
+U2: проголосував «так», рішення не знає
+U3: проголосував «так», рішення не знає
+RESULT {"tx": "T-ae04d9d053a5", "knowledge": {"U1": {"text": "проголосував «так», рішення не знає", "state": {"imya": "U1", "zalyshok": 1000, "gotovyi": {"tx": "T-ae04d9d053a5", "delta": -200, "sekund": 0.3, "prepared_at": 1798145653.1028726}, "rishennia": {}}}, "U2": {"text": "проголосував «так», рішення не знає", "state": {"imya": "U2", "zalyshok": 1000, "gotovyi": {"tx": "T-ae04d9d053a5", "delta": 150, "sekund": 0.3, "prepared_at": 1798145653.1078742}, "rishennia": {}}}, "U3": {"text": "проголосував «так», рішення не знає", "state": {"imya": "U3", "zalyshok": 1000, "gotovyi": {"tx": "T-ae04d9d053a5", "delta": 50, "sekund": 0.3, "prepared_at": 1798145653.112399}, "rishennia": {}}}}}
+
+Код завершення: 0

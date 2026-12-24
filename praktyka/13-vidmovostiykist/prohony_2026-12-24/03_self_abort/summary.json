@@ -1,0 +1,137 @@
+{
+  "case": "03_self_abort",
+  "tx": "T-4873712bd2b5",
+  "partial": {
+    "states": {
+      "U1": {
+        "imya": "U1",
+        "zalyshok": 800,
+        "gotovyi": null,
+        "rishennia": {
+          "T-4873712bd2b5": "zafiksovano"
+        }
+      },
+      "U2": {
+        "imya": "U2",
+        "zalyshok": 1000,
+        "gotovyi": {
+          "tx": "T-4873712bd2b5",
+          "delta": 150,
+          "sekund": 0.2,
+          "prepared_at": 1798145641.916992
+        },
+        "rishennia": {}
+      },
+      "U3": {
+        "imya": "U3",
+        "zalyshok": 1000,
+        "gotovyi": {
+          "tx": "T-4873712bd2b5",
+          "delta": 50,
+          "sekund": 0.2,
+          "prepared_at": 1798145641.9225082
+        },
+        "rishennia": {}
+      }
+    },
+    "total": 2800,
+    "locked": true
+  },
+  "auto": {
+    "states": {
+      "U1": {
+        "imya": "U1",
+        "zalyshok": 800,
+        "gotovyi": null,
+        "rishennia": {
+          "T-4873712bd2b5": "zafiksovano"
+        }
+      },
+      "U2": {
+        "imya": "U2",
+        "zalyshok": 1000,
+        "gotovyi": {
+          "tx": "T-4873712bd2b5",
+          "delta": 150,
+          "sekund": 3.3,
+          "prepared_at": 1798145641.916992
+        },
+        "rishennia": {}
+      },
+      "U3": {
+        "imya": "U3",
+        "zalyshok": 1000,
+        "gotovyi": null,
+        "rishennia": {
+          "T-4873712bd2b5": "skasovano"
+        }
+      }
+    },
+    "total": 2800,
+    "locked": true
+  },
+  "recovered": {
+    "event": "command",
+    "argv": [
+      "koordynator_2pc.py",
+      "--vidnovyty",
+      "--port-baza",
+      "51961"
+    ],
+    "code": 2,
+    "file": "04_coord.txt",
+    "started_s": 4.277508399999533,
+    "elapsed_s": 0.17509380000046804
+  },
+  "after": {
+    "states": {
+      "U1": {
+        "imya": "U1",
+        "zalyshok": 800,
+        "gotovyi": null,
+        "rishennia": {
+          "T-4873712bd2b5": "zafiksovano"
+        }
+      },
+      "U2": {
+        "imya": "U2",
+        "zalyshok": 1150,
+        "gotovyi": null,
+        "rishennia": {
+          "T-4873712bd2b5": "zafiksovano"
+        }
+      },
+      "U3": {
+        "imya": "U3",
+        "zalyshok": 1000,
+        "gotovyi": null,
+        "rishennia": {
+          "T-4873712bd2b5": "skasovano"
+        }
+      }
+    },
+    "total": 2950,
+    "locked": false
+  },
+  "holds": {
+    "U1": {
+      "prepared": 1798145641.911478,
+      "decision": 1798145641.9306004,
+      "duration_s": 0.01912236213684082,
+      "state": "zafiksovano"
+    },
+    "U2": {
+      "prepared": 1798145641.916992,
+      "decision": 1798145645.359276,
+      "duration_s": 3.442284107208252,
+      "state": "zafiksovano"
+    },
+    "U3": {
+      "prepared": 1798145641.9225082,
+      "decision": 1798145645.0248184,
+      "duration_s": 3.1023101806640625,
+      "state": "skasovano"
+    }
+  },
+  "clean": true
+}

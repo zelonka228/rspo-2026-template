@@ -1,0 +1,8 @@
+python kliyent_bank.py stan --json --port-baza 51961
+U1:  1000 грн · 🔒 ГОТОВИЙ по T-763a1f2f6980 (-200) уже 5.2 с — рахунок заблоковано
+U2:  1000 грн · 🔒 ГОТОВИЙ по T-763a1f2f6980 (+150) уже 5.2 с — рахунок заблоковано
+U3:  1000 грн · 🔒 ГОТОВИЙ по T-763a1f2f6980 (+50) уже 5.2 с — рахунок заблоковано
+RESULT {"states": {"U1": {"imya": "U1", "zalyshok": 1000, "gotovyi": {"tx": "T-763a1f2f6980", "delta": -200, "sekund": 5.2, "prepared_at": 1798145634.6381857}, "rishennia": {}}, "U2": {"imya": "U2", "zalyshok": 1000, "gotovyi": {"tx": "T-763a1f2f6980", "delta": 150, "sekund": 5.2, "prepared_at": 1798145634.6447008}, "rishennia": {}}, "U3": {"imya": "U3", "zalyshok": 1000, "gotovyi": {"tx": "T-763a1f2f6980", "delta": 50, "sekund": 5.2, "prepared_at": 1798145634.6497}, "rishennia": {}}}, "total": 3000, "locked": true}
+разом: 3000 грн ✔ гроші ніде не з'явились і не зникли
+
+Код завершення: 0

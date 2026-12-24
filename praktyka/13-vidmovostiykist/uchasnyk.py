@@ -86,20 +86,52 @@ class Uchasnyk:
         self.druk(f"відновлено з журналу: залишок {self.zalyshok} грн · {stan}")
 
     def zavershyty(self, tx, rishennia, chomu=""):
+        """Повтор того самого рішення безпечний, суперечливе рішення не застосовується."""
         with self.zamok:
+            if tx in self.rishennia:
+                return self.rishennia[tx] == rishennia
             if not self.gotovyi or self.gotovyi["tx"] != tx:
-                self.rishennia.setdefault(tx, rishennia)
-                return
+                if rishennia == "zafiksovano":
+                    self.druk(f"⚠ {tx}: немає підготовленої зміни, фіксацію застосувати неможливо")
+                    return False
+                self.pysaty({"tx":tx,"podiya":"skasovano","delta":0,"chas":time.time()})
+                self.rishennia[tx] = "skasovano"
+                return True
             delta = self.gotovyi["delta"]
+            chekav = time.time() - self.gotovyi["z"]
+            self.pysaty({"tx": tx, "podiya": rishennia, "delta": delta, "chas": time.time()})
             if rishennia == "zafiksovano":
                 self.zalyshok += delta
-            chekav = time.time() - self.gotovyi["z"]
             self.gotovyi = None
             self.rishennia[tx] = rishennia
-            self.pysaty({"tx": tx, "podiya": rishennia, "delta": delta, "chas": time.time()})
         znak = "✔ ЗАФІКСОВАНО" if rishennia == "zafiksovano" else "✖ СКАСОВАНО"
         self.druk(f"{znak} {tx} ({delta:+d} грн) · залишок {self.zalyshok} грн · "
                   f"рахунок був заблокований {chekav:.1f} с{chomu}")
+        return True
+
+    def bezpechne_rozpytuvannia(self):
+        """⭐4: невідоме рішення НЕ вгадуємо; приймаємо підтверджене рішення від сусіда."""
+        while True:
+            time.sleep(.4)
+            with self.zamok:
+                g = dict(self.gotovyi) if self.gotovyi else None
+            if not g or time.time()-g["z"] < self.args.rozpytuvaty_cherez:
+                continue
+            tx = g["tx"]
+            responses = []
+            for name,port in UCHASNYKY.items():
+                if name == self.imya:
+                    continue
+                try:
+                    response = zapyt(port, {"dia":"rozpytaty_tx","tx":tx},taimaut=.45)
+                except OSError:
+                    responses.append(f"{name}: недоступний")
+                    continue
+                responses.append(f"{name}: {response['stan']}")
+                if response["stan"] in ("zafiksovano","skasovano"):
+                    self.zavershyty(tx,response["stan"],f" · рішення від {name}")
+                    break
+            self.druk(f"опитування {tx}: {', '.join(responses)}")
 
     def storozh(self):
         """⭐2: скасувати самовільно, якщо рішення не приходить."""
@@ -114,21 +146,39 @@ class Uchasnyk:
     def obrobyty(self, z):
         dia = z.get("dia")
         if dia == "pidhotuvatysia":
+            tx = z["tx"]
             with self.zamok:
-                if self.gotovyi:
-                    self.druk(f"голосую НІ по {z['tx']}: рахунок заблоковано транзакцією {self.gotovyi['tx']}")
-                    return {"holos": "ni", "chomu": "заблоковано іншою транзакцією"}
-                if self.args.holos == "ni" or self.zalyshok + z["delta"] < 0:
-                    self.rishennia[z["tx"]] = "skasovano"
-                    self.druk(f"голосую НІ по {z['tx']} ({z['delta']:+d} грн)")
-                    return {"holos": "ni"}
-                self.gotovyi = {"tx": z["tx"], "delta": z["delta"], "z": time.time()}
-                self.pysaty({"tx": z["tx"], "podiya": "gotovyi", "delta": z["delta"], "chas": time.time()})
-            self.druk(f"голосую ТАК по {z['tx']} ({z['delta']:+d} грн) — пообіцяв, рахунок заблоковано, чекаю рішення")
-            return {"holos": "tak"}
+                if tx in self.rishennia:
+                    return {"holos":"tak" if self.rishennia[tx]=="zafiksovano" else "ni",
+                            "chomu":"вже відоме рішення"}
+                if self.gotovyi and self.gotovyi["tx"]==tx and self.gotovyi["delta"]==z["delta"]:
+                    return {"holos":"tak"}
+                if self.gotovyi or self.args.holos=="ni" or self.zalyshok+z["delta"]<0:
+                    self.pysaty({"tx":tx,"podiya":"skasovano","delta":0,"chas":time.time()})
+                    self.rishennia[tx]="skasovano"
+                    self.druk(f"голосую НІ по {tx} ({z['delta']:+d} грн)")
+                    return {"holos":"ni"}
+                now=time.time()
+                self.gotovyi={"tx":tx,"delta":z["delta"],"z":now}
+                self.pysaty({"tx":tx,"podiya":"gotovyi","delta":z["delta"],"chas":now})
+            self.druk(f"голосую ТАК по {tx} ({z['delta']:+d} грн) — пообіцяв, рахунок заблоковано, чекаю рішення")
+            return {"holos":"tak"}
         if dia in ("zafiksuvaty", "skasuvaty"):
-            self.zavershyty(z["tx"], "zafiksovano" if dia == "zafiksuvaty" else "skasovano")
-            return {"ok": True}
+            ok=self.zavershyty(z["tx"],"zafiksovano" if dia=="zafiksuvaty" else "skasovano")
+            return {"ok":ok, **({} if ok else {"chomu":"суперечливе рішення або втрачено підготовлену зміну"})}
+        if dia == "rozpytaty_tx":
+            tx=z["tx"]
+            with self.zamok:
+                if tx in self.rishennia:
+                    return {"stan":self.rishennia[tx]}
+                if self.gotovyi and self.gotovyi["tx"]==tx:
+                    return {"stan":"gotovyi"}
+                # Якщо ще не голосував, спершу стійко обіцяю НІ. Пізніше той самий tx
+                # вже не отримає ТАК, навіть якщо запізнився запит PREPARE.
+                self.pysaty({"tx":tx,"podiya":"skasovano","delta":0,"chas":time.time()})
+                self.rishennia[tx]="skasovano"
+                self.druk(f"по {tx} ще не голосував — записую НІ до відповіді сусіду")
+                return {"stan":"skasovano"}
         if dia == "operatsiia":
             with self.zamok:
                 if self.gotovyi:
@@ -141,11 +191,12 @@ class Uchasnyk:
                 self.pysaty({"tx": "-", "podiya": "operatsiia", "delta": z["delta"], "chas": time.time()})
                 return {"ok": True, "zalyshok": self.zalyshok}
         if dia == "stan":
-            g = self.gotovyi
-            return {"imya": self.imya, "zalyshok": self.zalyshok,
-                    "gotovyi": ({"tx": g["tx"], "delta": g["delta"], "sekund": round(time.time() - g["z"], 1)}
-                                if g else None),
-                    "rishennia": self.rishennia}
+            with self.zamok:
+                g = self.gotovyi
+                return {"imya": self.imya, "zalyshok": self.zalyshok,
+                        "gotovyi": ({"tx": g["tx"], "delta": g["delta"], "sekund": round(time.time() - g["z"], 1),
+                                     "prepared_at": g["z"]} if g else None),
+                        "rishennia": dict(self.rishennia)}
         return {"ok": False, "chomu": f"невідома дія {dia!r}"}
 
     def zyednannia(self, conn):
@@ -169,11 +220,21 @@ def main():
     p.add_argument("--samovilno-cherez", type=float, default=0,
                    help="⭐2: скасувати самому, якщо рішення немає стільки секунд")
     p.add_argument("--bez-zhurnalu", action="store_true", help="⭐3: не писати журнал на диск")
+    p.add_argument("--rozpytuvaty-cherez",type=float,default=0,help="⭐4: питати сусідів про рішення після N секунд")
+    p.add_argument("--port-baza",type=int,default=50061)
     args = p.parse_args()
+    if not 1024<=args.port_baza<=65533:
+        p.error("некоректний базовий порт")
+    if args.rozpytuvaty_cherez<0 or (args.rozpytuvaty_cherez and (args.bez_zhurnalu or args.samovilno_cherez)):
+        p.error("безпечне опитування потребує журналу й не сумісне з аварійними режимами")
+    for i,name in enumerate(UCHASNYKY):
+        UCHASNYKY[name]=args.port_baza+i
 
     u = Uchasnyk(args)
     if args.samovilno_cherez:
         threading.Thread(target=u.storozh, daemon=True).start()
+    if args.rozpytuvaty_cherez:
+        threading.Thread(target=u.bezpechne_rozpytuvannia, daemon=True).start()
     s = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
     s.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
     s.bind((HOST, u.port))

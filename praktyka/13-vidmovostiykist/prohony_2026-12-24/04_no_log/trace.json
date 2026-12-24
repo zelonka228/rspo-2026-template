@@ -1,0 +1,237 @@
+{
+  "port": 51961,
+  "options": {
+    "U2": [
+      "--bez-zhurnalu"
+    ]
+  },
+  "events": [
+    {
+      "event": "start",
+      "node": "U1",
+      "pid": 864,
+      "args": [
+        "uchasnyk.py",
+        "--imya",
+        "U1",
+        "--port-baza",
+        "51961"
+      ],
+      "t_s": 0.006976399999985006
+    },
+    {
+      "event": "start",
+      "node": "U2",
+      "pid": 26172,
+      "args": [
+        "uchasnyk.py",
+        "--imya",
+        "U2",
+        "--port-baza",
+        "51961",
+        "--bez-zhurnalu"
+      ],
+      "t_s": 0.2830211999998937
+    },
+    {
+      "event": "start",
+      "node": "U3",
+      "pid": 11000,
+      "args": [
+        "uchasnyk.py",
+        "--imya",
+        "U3",
+        "--port-baza",
+        "51961"
+      ],
+      "t_s": 0.5661212000004525
+    },
+    {
+      "event": "command",
+      "argv": [
+        "koordynator_2pc.py",
+        "--vpasty",
+        "pislia-pershoho-rishennia",
+        "--port-baza",
+        "51961"
+      ],
+      "code": 1,
+      "file": "01_coord.txt",
+      "started_s": 0.8411918000001606,
+      "elapsed_s": 0.18150380000042787,
+      "tx": "T-155ec4eb9378"
+    },
+    {
+      "event": "command",
+      "argv": [
+        "kliyent_bank.py",
+        "stan",
+        "--json",
+        "--port-baza",
+        "51961"
+      ],
+      "code": 0,
+      "file": "02_client.txt",
+      "started_s": 1.0227185000003374,
+      "elapsed_s": 0.17395349999969767,
+      "result": {
+        "states": {
+          "U1": {
+            "imya": "U1",
+            "zalyshok": 800,
+            "gotovyi": null,
+            "rishennia": {
+              "T-155ec4eb9378": "zafiksovano"
+            }
+          },
+          "U2": {
+            "imya": "U2",
+            "zalyshok": 1000,
+            "gotovyi": {
+              "tx": "T-155ec4eb9378",
+              "delta": 150,
+              "sekund": 0.2,
+              "prepared_at": 1798145647.1762018
+            },
+            "rishennia": {}
+          },
+          "U3": {
+            "imya": "U3",
+            "zalyshok": 1000,
+            "gotovyi": {
+              "tx": "T-155ec4eb9378",
+              "delta": 50,
+              "sekund": 0.2,
+              "prepared_at": 1798145647.1772013
+            },
+            "rishennia": {}
+          }
+        },
+        "total": 2800,
+        "locked": true
+      }
+    },
+    {
+      "event": "terminate",
+      "node": "U2",
+      "pid": 26172,
+      "code": 1,
+      "t_s": 1.200081100000716
+    },
+    {
+      "event": "start",
+      "node": "U2",
+      "pid": 25640,
+      "args": [
+        "uchasnyk.py",
+        "--imya",
+        "U2",
+        "--port-baza",
+        "51961",
+        "--bez-zhurnalu"
+      ],
+      "t_s": 1.2060781999998653
+    },
+    {
+      "event": "command",
+      "argv": [
+        "kliyent_bank.py",
+        "stan",
+        "--json",
+        "--port-baza",
+        "51961"
+      ],
+      "code": 0,
+      "file": "03_client.txt",
+      "started_s": 1.4848354000005202,
+      "elapsed_s": 0.17501290000018344,
+      "result": {
+        "states": {
+          "U1": {
+            "imya": "U1",
+            "zalyshok": 800,
+            "gotovyi": null,
+            "rishennia": {
+              "T-155ec4eb9378": "zafiksovano"
+            }
+          },
+          "U2": {
+            "imya": "U2",
+            "zalyshok": 1000,
+            "gotovyi": null,
+            "rishennia": {}
+          },
+          "U3": {
+            "imya": "U3",
+            "zalyshok": 1000,
+            "gotovyi": {
+              "tx": "T-155ec4eb9378",
+              "delta": 50,
+              "sekund": 0.6,
+              "prepared_at": 1798145647.1772013
+            },
+            "rishennia": {}
+          }
+        },
+        "total": 2800,
+        "locked": true
+      }
+    },
+    {
+      "event": "command",
+      "argv": [
+        "koordynator_2pc.py",
+        "--vidnovyty",
+        "--port-baza",
+        "51961"
+      ],
+      "code": 2,
+      "file": "04_coord.txt",
+      "started_s": 1.6599479000005886,
+      "elapsed_s": 0.20000919999984035
+    },
+    {
+      "event": "command",
+      "argv": [
+        "kliyent_bank.py",
+        "stan",
+        "--json",
+        "--port-baza",
+        "51961"
+      ],
+      "code": 0,
+      "file": "05_client.txt",
+      "started_s": 1.8599791000006007,
+      "elapsed_s": 0.1881177999994179,
+      "result": {
+        "states": {
+          "U1": {
+            "imya": "U1",
+            "zalyshok": 800,
+            "gotovyi": null,
+            "rishennia": {
+              "T-155ec4eb9378": "zafiksovano"
+            }
+          },
+          "U2": {
+            "imya": "U2",
+            "zalyshok": 1000,
+            "gotovyi": null,
+            "rishennia": {}
+          },
+          "U3": {
+            "imya": "U3",
+            "zalyshok": 1050,
+            "gotovyi": null,
+            "rishennia": {
+              "T-155ec4eb9378": "zafiksovano"
+            }
+          }
+        },
+        "total": 2850,
+        "locked": false
+      }
+    }
+  ],
+  "clean": true
+}

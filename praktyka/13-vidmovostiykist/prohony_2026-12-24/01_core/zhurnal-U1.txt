@@ -1,0 +1,7 @@
+{"tx": "T-ac6b98f45892", "podiya": "gotovyi", "delta": -200, "chas": 1798145634.7938957}
+{"tx": "T-ac6b98f45892", "podiya": "zafiksovano", "delta": -200, "chas": 1798145634.8144503}
+{"tx": "T-bd5dd81308e1", "podiya": "skasovano", "delta": 0, "chas": 1798145635.3318267}
+{"tx": "T-5436993f3b3c", "podiya": "gotovyi", "delta": -200, "chas": 1798145635.7108457}
+{"tx": "T-5436993f3b3c", "podiya": "skasovano", "delta": -200, "chas": 1798145696.74949}
+{"tx": "T-da00bbe2427d", "podiya": "gotovyi", "delta": -200, "chas": 1798145697.0644188}
+{"tx": "T-da00bbe2427d", "podiya": "zafiksovano", "delta": -200, "chas": 1798145697.0904865}

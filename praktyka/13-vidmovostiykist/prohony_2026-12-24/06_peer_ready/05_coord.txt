@@ -1,0 +1,7 @@
+python koordynator_2pc.py --vidnovyty --port-baza 51961
+T-ae04d9d053a5: рішення в журналі немає → СКАСОВУЄМО (ніхто не міг його почути)
+    13 мс  → U1: skasuvaty · підтверджено
+    17 мс  → U2: skasuvaty · підтверджено
+    22 мс  → U3: skasuvaty · підтверджено
+
+Код завершення: 0
